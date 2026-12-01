@@ -101,29 +101,32 @@ def parameter_shift_grad(X: np.ndarray, theta: np.ndarray) -> np.ndarray:
 
 
 # --------------------------------------------------------------------------- #
-# 2. De ⟨Z⟩ a una predicción y a un costo   ← DECISIÓN DE DISEÑO (TODO)
+# 2. De ⟨Z⟩ a una predicción y a un costo
 # --------------------------------------------------------------------------- #
 
 
 def expectation_to_proba(expz: np.ndarray) -> np.ndarray:
     """Convierte ⟨Z⟩ ∈ [−1, 1] en P(clase = 1) ∈ [0, 1].
 
-    TODO (equipo): implementar. Hay que decidir qué estado se asocia a cada clase.
-    Lo más natural es medir |1⟩ ⇒ clase 1, o sea P(1) = (1 − ⟨Z⟩)/2 (regla de Born,
-    libro §2.3). Otra opción es reescalar con un "sesgo" o una "temperatura" entrenable.
+    Decisión: medir |1⟩ ⇒ clase 1. Por la regla de Born (libro §2.3),
+    P(1) = |⟨1|ψ⟩|² = (1 − ⟨Z⟩)/2. Así la probabilidad del modelo ES la
+    probabilidad física de medir 1: en la QPU basta con contar unos.
     """
-    raise NotImplementedError("Implementar expectation_to_proba en src/qml_demo/models.py")
+    return (1.0 - np.asarray(expz, dtype=float)) / 2.0
 
 
 def binary_loss(proba: np.ndarray, y: np.ndarray) -> float:
     """Costo promedio entre las probabilidades predichas y las etiquetas y ∈ {0, 1}.
 
-    TODO (equipo): implementar. Dos opciones razonables:
-      * MSE: mean((proba − y)²). Acotado y robusto, gradientes suaves.
-      * Entropía cruzada: −mean(y·log p + (1−y)·log(1−p)). Castiga más los
-        errores seguros; recortar p a [ε, 1−ε] para evitar log(0).
+    Decisión: entropía cruzada binaria (la misma que usa una regresión logística),
+        −mean(y·log p + (1−y)·log(1−p)),
+    que castiga más los errores "seguros". Se recorta p a [ε, 1−ε] para evitar log(0).
+    (Alternativa válida: MSE, mean((p − y)²), más suave pero menos exigente.)
     """
-    raise NotImplementedError("Implementar binary_loss en src/qml_demo/models.py")
+    eps = 1e-9
+    p = np.clip(np.asarray(proba, dtype=float), eps, 1 - eps)
+    y = np.asarray(y, dtype=float)
+    return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
 
 
 # --------------------------------------------------------------------------- #

@@ -1,0 +1,169 @@
+{
+  "acto1_fourier": {
+    "max_frequency_by_L": {
+      "1": 1,
+      "3": 3,
+      "5": 5
+    }
+  },
+  "acto2_moons": {
+    "dataset": "moons",
+    "accuracy_test": {
+      "Regresión logística": 0.9333333333333333,
+      "SVM (RBF)": 0.9833333333333333,
+      "MLP (16-16)": 1.0,
+      "VQC 1 qubit, L=1": 0.7833333333333333,
+      "VQC 1 qubit, L=3": 0.95,
+      "VQC 1 qubit, L=5": 1.0,
+      "QSVC (kernel cuántico)": 0.9333333333333333
+    },
+    "n_params": {
+      "VQC 1 qubit, L=1": 6,
+      "VQC 1 qubit, L=3": 12,
+      "VQC 1 qubit, L=5": 18,
+      "MLP (16-16)": 337
+    }
+  },
+  "acto2_circles": {
+    "dataset": "circles",
+    "accuracy_test": {
+      "Regresión logística": 0.48333333333333334,
+      "SVM (RBF)": 1.0,
+      "MLP (16-16)": 1.0,
+      "VQC 1 qubit, L=1": 0.8333333333333334,
+      "VQC 1 qubit, L=3": 1.0,
+      "VQC 1 qubit, L=5": 0.95,
+      "QSVC (kernel cuántico)": 1.0
+    },
+    "n_params": {
+      "VQC 1 qubit, L=1": 6,
+      "VQC 1 qubit, L=3": 12,
+      "VQC 1 qubit, L=5": 18,
+      "MLP (16-16)": 337
+    }
+  },
+  "kernel": {
+    "grid": [
+      {
+        "reps": 1,
+        "scale": 0.25,
+        "accuracy": 0.9166666666666666,
+        "mean_offdiag": 0.8405830631122859
+      },
+      {
+        "reps": 1,
+        "scale": 0.5,
+        "accuracy": 0.9166666666666666,
+        "mean_offdiag": 0.5102590019643661
+      },
+      {
+        "reps": 1,
+        "scale": 1.0,
+        "accuracy": 0.8,
+        "mean_offdiag": 0.30539289052691965
+      },
+      {
+        "reps": 2,
+        "scale": 0.25,
+        "accuracy": 0.9333333333333333,
+        "mean_offdiag": 0.8613656575224469
+      },
+      {
+        "reps": 2,
+        "scale": 0.5,
+        "accuracy": 0.8333333333333334,
+        "mean_offdiag": 0.5919999070910236
+      },
+      {
+        "reps": 2,
+        "scale": 1.0,
+        "accuracy": 0.7333333333333333,
+        "mean_offdiag": 0.3599373170928413
+      },
+      {
+        "reps": 3,
+        "scale": 0.25,
+        "accuracy": 0.9166666666666666,
+        "mean_offdiag": 0.5875365324053502
+      },
+      {
+        "reps": 3,
+        "scale": 0.5,
+        "accuracy": 0.85,
+        "mean_offdiag": 0.399881028621679
+      },
+      {
+        "reps": 3,
+        "scale": 1.0,
+        "accuracy": 0.8666666666666667,
+        "mean_offdiag": 0.39152116785243035
+      }
+    ]
+  },
+  "shots": {
+    "1": 0.9209999999999999,
+    "4": 0.9653333333333333,
+    "16": 0.9880000000000001,
+    "64": 0.9980000000000001,
+    "256": 1.0,
+    "1024": 1.0,
+    "4096": 1.0
+  },
+  "acto3_ruido": {
+    "backend": "fake_fez",
+    "shots": 1024,
+    "accuracy_ideal": 1.0,
+    "accuracy_noisy": 1.0,
+    "mean_abs_error_expz": 0.014194834151217443
+  },
+  "acto4_fake": {
+    "job_file": "results/qpu_jobs/acto4_grilla_10x10_fake.json",
+    "backend": "fake_fez",
+    "agreement_with_ideal": 0.99
+  },
+  "barren_plateau": {
+    "n": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "variances": {
+      "costo global, profundo (L=5n)": [
+        0.031300153552775496,
+        0.006982682287388349,
+        0.0018651557327889587,
+        0.0005024733737624379,
+        9.577266368031592e-05,
+        2.9920965408093353e-05,
+        7.119232200135796e-06
+      ],
+      "costo global, poco profundo (L=2)": [
+        0.03358289818211513,
+        0.010984773672404129,
+        0.0037811617149422303,
+        0.001475662570484356,
+        0.0007793656643962341,
+        0.00010821528207383378,
+        2.4153567175749957e-05
+      ],
+      "costo local, poco profundo (L=2)": [
+        0.02463135568444083,
+        0.00980967414214834,
+        0.004248289848594635,
+        0.0036151710941924277,
+        0.002579881120760273,
+        0.0014959409424025016,
+        0.0013987634813714428
+      ]
+    },
+    "log10_slope_per_qubit": {
+      "costo global, profundo (L=5n)": -0.6055323865427309,
+      "costo global, poco profundo (L=2)": -0.5045821320544123,
+      "costo local, poco profundo (L=2)": -0.1995473857711338
+    }
+  }
+}

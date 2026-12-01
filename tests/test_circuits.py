@@ -65,3 +65,20 @@ def test_kernel_properties():
     np.testing.assert_allclose(np.diag(K), 1.0, atol=1e-10)  # |⟨φ(x)|φ(x)⟩|² = 1
     np.testing.assert_allclose(K, K.T, atol=1e-12)  # simétrica
     assert np.all(np.linalg.eigvalsh(K) > -1e-10)  # semidefinida positiva
+
+
+def test_proba_and_loss():
+    from qml_demo.models import binary_loss, expectation_to_proba
+
+    # ⟨Z⟩ = 1 ⇒ |0⟩ seguro ⇒ P(1) = 0;  ⟨Z⟩ = −1 ⇒ P(1) = 1;  ⟨Z⟩ = 0 ⇒ 1/2
+    np.testing.assert_allclose(expectation_to_proba(np.array([1.0, -1.0, 0.0])), [0.0, 1.0, 0.5])
+    assert binary_loss(np.array([0.0, 1.0]), np.array([0, 1])) < 1e-6
+    assert binary_loss(np.array([0.5, 0.5]), np.array([0, 1])) == pytest.approx(np.log(2))
+
+
+def test_training_learns_moons():
+    from qml_demo.data import load_dataset
+    from qml_demo.models import train_vqc
+
+    ds = load_dataset("moons")
+    assert train_vqc(ds.X_train, ds.y_train, n_layers=3, seed=0).score(ds.X_test, ds.y_test) > 0.9

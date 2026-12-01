@@ -15,7 +15,7 @@ Notebook de la presentación: `notebooks/99_demo_en_vivo.ipynb` (debe estar **ya
 3. Repetir el bloque 3 veces (L = 3): con el mismo recorrido de x, P(0) oscila más (**más frecuencias**).
 4. Frase: *"Cada repetición de los datos le agrega una frecuencia al modelo; eso es el data re-uploading."*
 
-Preparar antes: los enlaces de Quirk de L = 1 y L = 3 guardados en `slides/` (la URL de Quirk codifica el circuito).
+Enlaces listos en [`slides/README.md`](../slides/README.md): en Quirk la compuerta `Y^t` hace de dato x animado en el tiempo.
 
 ## Acto 2 — Clásico vs cuántico (3 min) · QPU: 0
 
@@ -38,8 +38,8 @@ Preparar antes: los enlaces de Quirk de L = 1 y L = 3 guardados en `slides/` (la
 
 **Plataforma:** IBM Quantum Platform, `SamplerV2`, Open Plan.
 
-1. **Pregrabado (días antes):** grilla de ≈ 100 puntos (10×10) evaluada en la QPU → `results/qpu_jobs/<job_id>.json`. Se muestra el mapa de decisión medido vs simulado.
-2. **En vivo:** enviar un job pequeño (≈ 16 puntos de test, 1 qubit, 0 compuertas de 2 qubits, 1024 shots). Mostrar la transpilación, el envío, la cola y el resultado.
+1. **Pregrabado (días antes):** `uv run python scripts/reproducir.py --qpu` evalúa una grilla 10×10 en la QPU → `results/qpu_jobs/acto4_grilla_10x10_qpu.json` + figura. Sin cuenta IBM se usa `acto4_grilla_10x10_fake.png` (FakeFez).
+2. **En vivo:** el notebook 99 envía un job de 16 puntos de test (1 qubit, 1024 shots). Si no hay cuenta o la cola es larga, cae automáticamente a FakeFez.
 3. Si la cola tarda: seguir con el job pregrabado y volver al final.
 4. Mensaje: *"Esto corrió en un procesador cuántico real."*
 
@@ -53,7 +53,8 @@ Gráfico precalculado: Var[∂C/∂θ] vs n (2…8 qubits), escala log, costo gl
 
 - [ ] `uv sync` en el computador de la presentación; `uv run pytest` en verde.
 - [ ] `notebooks/99_demo_en_vivo.ipynb` ejecutado completo y guardado **con outputs** en una copia aparte (`99_demo_en_vivo_EJECUTADO.ipynb`, fuera de git o en una rama `demo`).
-- [ ] Token IBM guardado (`QiskitRuntimeService.save_account`) y probado con `uv run python -m qml_demo.ibm --check`.
+- [ ] `uv run python scripts/reproducir.py` ejecutado (figuras al día).
+- [ ] (Si hay cuenta) Token IBM guardado y probado con `uv run python -m qml_demo.ibm --check`.
 - [ ] Job grande pregrabado en `results/qpu_jobs/` + snapshot de la calibración (T1, T2, errores).
 - [ ] Minutos de QPU restantes verificados en IBM Quantum Platform (Open Plan: 10 min por ventana de 28 días).
 - [ ] Enlaces de Quirk/Composer abiertos en pestañas.

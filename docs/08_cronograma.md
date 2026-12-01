@@ -1,5 +1,12 @@
 # 08 · Cronograma (4 semanas) y reparto
 
+## Estado actual
+
+✅ **Hecho:** documentos, código, tests y CI, los 7 notebooks, figuras reproducibles, aplicaciones verificadas, slides (PDF) e informe.
+⏳ **Pendiente (requiere personas o una cuenta):** crear la cuenta IBM y correr el Acto 4 en una QPU real (`scripts/reproducir.py --qpu`), invitar al compañero, repartir los bloques de la exposición y hacer dos ensayos cronometrados.
+
+El plan de abajo queda como guía para estudiar y ensayar: cada integrante debe poder explicar cualquier slide.
+
 **A** = integrante A (por defecto: teoría, documentos, slides) · **B** = integrante B (por defecto: código, notebooks, IBM). Ambos revisan el trabajo del otro vía Pull Request. Cada tarea tiene su issue en GitHub (milestones S1–S4).
 
 ## Semana 1 — Fundamentos y entorno

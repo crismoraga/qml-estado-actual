@@ -36,6 +36,15 @@
 - H.-Y. Huang et al. "Quantum advantage in learning from experiments." *Science* 376, 1182 (2022).
 - Y. Liu, S. Arunachalam, K. Temme. "A rigorous and robust quantum speed-up in supervised machine learning." *Nature Physics* 17, 1013 (2021).
 
+## Aplicaciones (verificadas, ver docs/06_aplicaciones.md)
+
+- H.-Y. Huang et al. "Quantum advantage in learning from experiments." *Science* 376, 1182 (2022). doi:10.1126/science.abn7293.
+- J. Herrmann et al. "Realizing quantum convolutional neural networks on a superconducting quantum processor to recognize quantum phases." *Nature Communications* 13 (2022). doi:10.1038/s41467-022-31679-5.
+- I. Cong, S. Choi, M. D. Lukin. "Quantum convolutional neural networks." *Nature Physics* 15, 1273 (2019).
+- S. L. Wu et al. "Application of quantum machine learning using the quantum kernel algorithm on high energy physics analysis at the LHC." *Phys. Rev. Research* 3, 033221 (2021).
+- M. Ghazi Vakili et al. "Quantum-computing-enhanced algorithm unveils potential KRAS inhibitors." *Nature Biotechnology* (2025). doi:10.1038/s41587-024-02526-3.
+- HSBC. "HSBC demonstrates world's first-known quantum-enabled algorithmic trading with IBM." Comunicado de prensa, 25-09-2025.
+
 ## Hardware
 
 - T. Dutta et al. "Single-qubit universal classifier implemented on an ion-trap quantum device." arXiv:2106.14059 (2021).
