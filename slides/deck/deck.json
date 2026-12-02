@@ -1,0 +1,30 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-12-01T23:59:00Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "QML hoy — Machine Learning cuántico",
+  "cover": "cover",
+  "order": [
+    "cover", "agenda", "pregunta",
+    "ml-clasico", "p1-bloch", "p2-multiqubit", "p3-medicion", "p4-compuertas", "receta",
+    "taxonomia", "familias", "lazo", "circuito", "fourier", "param-shift", "kernel",
+    "comparacion", "ventajas", "mitos", "barren", "aplicaciones",
+    "demo", "acto1", "acto2", "acto3", "acto4", "numeros",
+    "conclusiones", "cita", "gracias", "referencias"
+  ],
+  "sections": {
+    "s0": {"description": "Apertura: quiénes somos, la pregunta y el mapa de la charla.", "start": "cover"},
+    "s1": {"description": "Fundamentos: los cuatro principios del libro que necesita un modelo QML.", "start": "ml-clasico"},
+    "s2": {"description": "Modelos: taxonomía, familias y cómo funciona un clasificador cuántico.", "start": "taxonomia"},
+    "s3": {"description": "Comparación: cuántico vs clásico, ventajas, mitos, límites y aplicaciones reales.", "start": "comparacion"},
+    "s4": {"description": "Demostración en vivo en cuatro actos, de Quirk al hardware IBM.", "start": "demo"},
+    "s5": {"description": "Cierre: conclusiones, preguntas y referencias.", "start": "conclusiones"}
+  },
+  "faces": {
+    "space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"},
+    "ibm-plex-sans": {"family": "IBM Plex Sans", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap"},
+    "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"}
+  },
+  "designSystems": []
+}

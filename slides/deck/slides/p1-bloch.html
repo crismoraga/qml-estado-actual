@@ -1,0 +1,37 @@
+<section id="p1-bloch">
+<div class="head">
+<p class="eyebrow">Principio 1 · Libro §2.2 y §2.5.2</p>
+<h2 class="t">Un qubit es un punto sobre una esfera</h2>
+</div>
+<div class="row" style="gap:64px; align-items:center">
+<div class="col grow" style="gap:28px">
+<p class="formula rise" style="--i:0">|ψ⟩ = cos(θ/2)|0⟩ + eⁱᵠ sin(θ/2)|1⟩</p>
+<div class="col rise" style="--i:1; gap:18px">
+<p class="txt"><span class="hl">Estado:</span> un vector unitario de ℂ², con |a|² + |b|² = 1.</p>
+<p class="txt"><span class="hl">Esfera de Bloch:</span> salvo una fase global (que no se puede medir, §2.5.1), cada estado es un punto definido por dos ángulos θ y φ.</p>
+<p class="txt"><span class="hl">Polos:</span> |0⟩ arriba, |1⟩ abajo. El ecuador son las superposiciones 50/50, como |+⟩.</p>
+<p class="txt"><span class="warm">Para el modelo:</span> “aprender” será mover este punto con rotaciones.</p>
+</div>
+</div>
+<div class="fade" style="--i:1; position:relative; width:620px; height:620px">
+<svg style="position:absolute; left:0; top:0" width="620" height="620" viewBox="0 0 620 620" aria-label="Esfera de Bloch con el estado ψ entre los polos 0 y 1">
+<circle cx="310" cy="320" r="240" fill="#FDFCF9" stroke="#1F3B73" stroke-width="3"/>
+<ellipse cx="310" cy="320" rx="240" ry="70" fill="none" stroke="#1F3B73" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="8 8"/>
+<line x1="310" y1="70" x2="310" y2="570" stroke="#46536A" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="60" y1="320" x2="560" y2="320" stroke="#46536A" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="310" y1="320" x2="440" y2="150" stroke="#E07A1F" stroke-width="7" stroke-linecap="round"/>
+<circle cx="440" cy="150" r="14" fill="#E07A1F"/>
+<path d="M 310 230 A 90 90 0 0 1 365 248" fill="none" stroke="#0E7C8A" stroke-width="4"/>
+<circle cx="310" cy="80" r="9" fill="#0E7C8A"/>
+<circle cx="310" cy="560" r="9" fill="#0E7C8A"/>
+<circle cx="310" cy="320" r="7" fill="#1F3B73"/>
+</svg>
+<p class="mono" style="position:absolute; left:330px; top:16px; width:90px; font-size:36px; font-weight:600; color:#0E7C8A">|0⟩</p>
+<p class="mono" style="position:absolute; left:330px; top:566px; width:90px; font-size:36px; font-weight:600; color:#0E7C8A">|1⟩</p>
+<p class="mono" style="position:absolute; left:462px; top:104px; width:100px; font-size:36px; font-weight:600; color:#B8600F">|ψ⟩</p>
+<p class="mono" style="position:absolute; left:334px; top:180px; width:60px; font-size:28px; color:#0E7C8A">θ</p>
+</div>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Un qubit no es “0 y 1 a la vez” en sentido mágico: es un vector unitario en ℂ² (sección 2.2). Como la fase global no se puede observar (2.5.1), todos los estados posibles caben en la superficie de una esfera: la esfera de Bloch (2.5.2). Polo norte = |0⟩, polo sur = |1⟩, ecuador = superposiciones 50/50. Mensaje para lo que viene: entrenar un modelo cuántico de 1 qubit consiste en mover este punto con rotaciones hasta que la medición dé la respuesta correcta.</aside>
+</section>

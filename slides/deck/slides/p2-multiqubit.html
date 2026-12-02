@@ -1,0 +1,18 @@
+<section id="p2-multiqubit">
+<div class="head">
+<p class="eyebrow">Principio 2 · Libro §3.1.3 y §3.2</p>
+<h2 class="t">n qubits viven en un espacio de dimensión 2ⁿ</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:28px">
+<div class="card rise" style="--i:0; gap:8px"><p class="txt mono">n = 1</p><p class="big" style="font-size:96px">2</p><p class="txt">amplitudes</p></div>
+<div class="card rise" style="--i:1; gap:8px"><p class="txt mono">n = 10</p><p class="big" style="font-size:96px">1 024</p><p class="txt">amplitudes</p></div>
+<div class="card rise" style="--i:2; gap:8px"><p class="txt mono">n = 50</p><p class="big" style="font-size:96px">10¹⁵</p><p class="txt">≈ 18 petabytes en una laptop</p></div>
+<div class="card top-orange rise" style="--i:3; gap:8px"><p class="txt mono">n = 300</p><p class="big o" style="font-size:96px">10⁹⁰</p><p class="txt">más que átomos en el universo</p></div>
+</div>
+<div class="row rise" style="--i:4; gap:48px; align-items:center">
+<p class="formula" style="width:760px">|Φ⁺⟩ = (|00⟩ + |11⟩) / √2</p>
+<p class="txt grow"><span class="hl">Entrelazamiento:</span> estados que no se pueden escribir como producto de qubits individuales. Medir uno determina al otro. En los modelos se crea con compuertas CZ o CNOT.</p>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Al juntar qubits, el espacio crece como producto tensorial (3.1.2–3.1.3): n qubits necesitan 2^n amplitudes complejas. Con 50 qubits ya no cabe en un computador normal (10^15 amplitudes × 16 bytes ≈ 18 PB). Esto es lo que se suele llamar “espacio de características enorme” en QML. Pero ojo: tener ese espacio no significa poder leerlo; al medir solo obtenemos un resultado (lo vemos en el principio 3). El entrelazamiento (3.2): el estado de Bell no se separa en dos qubits; en nuestros circuitos aparece con compuertas CZ.</aside>
+</section>

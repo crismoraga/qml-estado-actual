@@ -1,0 +1,14 @@
+<section id="param-shift">
+<div class="head">
+<p class="eyebrow">02 · Modelos · Cómo se entrena</p>
+<h2 class="t">Sin backpropagation: el gradiente se mide con la regla parameter-shift</h2>
+</div>
+<p class="formula rise" style="--i:0; text-align:center">∂C/∂θₖ = ½ · [ C(θₖ + π/2) − C(θₖ − π/2) ]</p>
+<div class="cards">
+<div class="card rise" style="--i:1"><h3>Por qué no backprop</h3><p class="txt">No se puede “mirar dentro” del circuito: medir colapsa el estado y no se puede copiar (no-cloning, §5.1.1).</p></div>
+<div class="card rise" style="--i:2"><h3>Exacto, no aproximado</h3><p class="txt">Para rotaciones de Pauli la fórmula es exacta. Lo comprobamos contra diferencias finitas (error &lt; 10⁻⁶).</p></div>
+<div class="card top-orange rise" style="--i:3; gap:8px"><h3>El costo</h3><p class="big o" style="font-size:96px">5 040</p><p class="txt">circuitos por paso: 2 × 18 parámetros × 140 datos</p></div>
+</div>
+<div class="footer"><p>Mitarai et al. 2018 · Schuld et al., Phys. Rev. A 99, 032331 (2019)</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. En una red neuronal el gradiente sale casi gratis con backpropagation. En un circuito cuántico no: no podemos guardar los estados intermedios porque medir los destruye y el teorema de no-cloning (5.1.1) impide copiarlos. La solución es la regla parameter-shift: corremos el circuito dos veces, con el parámetro desplazado en ±π/2, y la diferencia da el gradiente exacto. El precio: 2 circuitos por parámetro y por dato. Con nuestro modelo de 18 parámetros y 140 datos de entrenamiento son 5 040 circuitos por paso. Por eso la regla de oro del proyecto: se entrena en simulador, nunca en la QPU.</aside>
+</section>

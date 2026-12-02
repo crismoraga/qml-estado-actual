@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/crismoraga/qml-estado-actual/actions/workflows/ci.yml/badge.svg)](https://github.com/crismoraga/qml-estado-actual/actions/workflows/ci.yml)
 
-Proyecto del curso de Computación Cuántica (base teórica: Rieffel & Polak, *Quantum Computing: A Gentle Introduction*, 2011).
+Proyecto del curso de Computación Cuántica · **Cristóbal Moraga y Karime Jarufe** · base teórica: Rieffel & Polak, *Quantum Computing: A Gentle Introduction* (2011).
 
 Explicamos **qué modelos de Machine Learning cuántico existen hoy, cómo funcionan, en qué principios del libro se apoyan, en qué se diferencian de los clásicos, sus ventajas y desventajas y sus aplicaciones reales**, y lo demostramos en vivo con Qiskit e IBM Quantum.
 
@@ -28,7 +28,8 @@ Explicamos **qué modelos de Machine Learning cuántico existen hoy, cómo funci
 
 | Entregable | Dónde |
 |---|---|
-| **Presentación** (Marp → PDF) | [`slides/presentacion.pdf`](slides/presentacion.pdf) · fuente [`slides/presentacion.md`](slides/presentacion.md) |
+| **Presentación** (31 slides) | [`slides/presentacion.pdf`](slides/presentacion.pdf) · [`slides/presentacion.html`](slides/presentacion.html) (offline, con notas) · fuentes en [`slides/deck/`](slides/deck/) |
+| **Guion del orador** y **preguntas frecuentes** | [`docs/09_guion_presentacion.md`](docs/09_guion_presentacion.md) · [`docs/10_preguntas_frecuentes.md`](docs/10_preguntas_frecuentes.md) |
 | **Informe escrito** | [`docs/informe.md`](docs/informe.md) |
 | **Guion de la demo en vivo** (4 actos + plan B) | [`docs/07_guion_demo.md`](docs/07_guion_demo.md) |
 | Outline con tiempos | [`docs/00_outline.md`](docs/00_outline.md) |
@@ -51,6 +52,7 @@ uv sync
 uv run nbstripout --install
 uv run pytest
 uv run python scripts/reproducir.py
+uv run python scripts/build_slides.py --pdf
 ```
 
 Abrir los notebooks: `uv run jupyter lab` (o, en VS Code, elegir el kernel `.venv` del proyecto).

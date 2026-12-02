@@ -1,0 +1,19 @@
+<section id="kernel">
+<div class="head">
+<p class="eyebrow">02 · Modelos · Kernel cuántico</p>
+<h2 class="t">El kernel cuántico solo mide parecidos, y la escala de los datos importa</h2>
+</div>
+<div class="row" style="gap:40px; align-items:center">
+<div class="col" style="width:540px; gap:22px">
+<p class="txt rise" style="--i:0"><span class="num" style="font-size:32px">1 </span> Cada dato se convierte en un estado |φ(x)⟩ de 2 qubits.</p>
+<p class="txt rise" style="--i:1"><span class="num" style="font-size:32px">2 </span> La QPU estima k(x, x′) = |⟨φ(x)|φ(x′)⟩|².</p>
+<p class="txt rise" style="--i:2"><span class="num" style="font-size:32px">3 </span> Una SVM clásica aprende con esa matriz.</p>
+<p class="txt rise" style="--i:3"><span class="warm">Hallazgo:</span> con ángulos grandes los estados quedan casi ortogonales y la SVM memoriza. Escalando ×0.25, accuracy <b>0.73 → 0.93</b>.</p>
+</div>
+<div class="fig grow fade" style="--i:1">
+<img src="/_blob/ab5b27572620d8b6012d901147caa26e" alt="Tres matrices de kernel cuántico con escala 0.25, 0.5 y 1.0: a mayor escala, la matriz se parece más a la identidad" style="width:1060px; height:410px; object-fit:contain">
+</div>
+</div>
+<div class="footer"><p>Havlíček et al., Nature 567 (2019) · Thanasilp et al., Nat. Commun. 15 (2024)</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Segunda familia que probamos. El circuito no clasifica: solo calcula qué tan parecidos son dos datos como el solapamiento de sus estados cuánticos. Esa matriz se la damos a una SVM clásica. Lo interesante que encontramos: si los ángulos son muy grandes, los estados quedan casi ortogonales, la matriz se parece a la identidad (todos los puntos “distintos de todos”) y la SVM memoriza. Escalando los datos por 0.25 la accuracy sube de 0.73 a 0.93. Con más qubits este problema es exponencial: se llama concentración del kernel (Thanasilp et al., 2024).</aside>
+</section>

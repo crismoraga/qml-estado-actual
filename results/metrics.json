@@ -114,7 +114,7 @@
     "shots": 1024,
     "accuracy_ideal": 1.0,
     "accuracy_noisy": 1.0,
-    "mean_abs_error_expz": 0.014194834151217443
+    "mean_abs_error_expz": 0.01421888327418505
   },
   "acto4_fake": {
     "job_file": "results/qpu_jobs/acto4_grilla_10x10_fake.json",

@@ -1,0 +1,21 @@
+<section id="acto4">
+<div class="head">
+<div class="row" style="align-items:center; gap:24px"><p class="eyebrow">Acto 4 · Hardware IBM</p><p class="pill o">● EN VIVO · SamplerV2</p></div>
+<h2 class="t">El modelo congelado, evaluado en un backend IBM</h2>
+</div>
+<div class="row" style="gap:32px; align-items:stretch">
+<div class="col" style="width:1040px; gap:16px">
+<div class="fig fade" style="--i:0"><img src="/_blob/ef898201b89913be2a750d62936cf7cb" alt="Mapa de decisión en el simulador ideal y medido en el backend IBM: casi idénticos" style="width:949px; height:460px; object-fit:contain"></div>
+<p class="txt rise" style="--i:1"><b>Pregrabado:</b> 100 circuitos de 1 qubit, 1024 shots. Coincide con el ideal en el <span class="hl">99 %</span> de la grilla.</p>
+</div>
+<div class="grow fade" style="--i:2; border:3px dashed #E07A1F; border-radius:24px; background:#FDFCF9; display:flex; flex-direction:column; justify-content:center; gap:20px; padding:40px">
+<x-icon name="Lightning" style="width:72px; height:72px; color:#B8600F"></x-icon>
+<h3>Job en vivo</h3>
+<p class="txt">16 puntos de test → transpilar → enviar a IBM Quantum → cola → resultado.</p>
+<p class="txt mono" style="font-size:24px">backend · job id · accuracy</p>
+<p class="note">Sin cuenta o con cola larga: cae solo a FakeFez y se muestra el pregrabado.</p>
+</div>
+</div>
+<div class="footer"><p>Real: uv run python scripts/reproducir.py --qpu (≈ 1–2 min de QPU)</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Izquierda, el resultado pregrabado: el mapa de decisión del modelo ya entrenado, medido punto por punto (100 circuitos, 1024 shots cada uno). Coincide con el simulador en el 99 % de la grilla. [Si ya se corrió en QPU real: reemplazar la imagen por results/figures/acto4_grilla_10x10_qpu.png y decir el nombre del procesador.] Derecha, en vivo: ejecutar la celda “Job en vivo” del notebook 99. Mostrar el backend elegido, el id del job y la predicción vs la etiqueta real de 16 puntos. Si la cola de IBM tarda, seguir con la siguiente slide y volver al final. Tiempo: 3 minutos.</aside>
+</section>

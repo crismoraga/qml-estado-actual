@@ -1,0 +1,27 @@
+<section id="lazo" style="gap:40px">
+<div class="head">
+<p class="eyebrow">02 · Modelos · Cómo funciona</p>
+<h2 class="t">El lazo híbrido: el circuito calcula, lo clásico aprende</h2>
+</div>
+<!-- A 0,120,280,160  B 346,120,280,160  C 692,120,280,160  D 1038,120,280,160  E 1384,120,280,160 -->
+<div class="fade" style="--i:0; position:relative; width:1664px; height:500px">
+<div style="position:absolute; left:0; top:120px; width:280px; height:160px; box-sizing:border-box; background:#FDFCF9; border:2px solid #B9B4A8; border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:4px"><p style="font-size:30px; font-weight:600">1 · Dato x</p><p class="note">punto 2D, escalado a [−π, π]</p></div>
+<div style="position:absolute; left:346px; top:120px; width:280px; height:160px; box-sizing:border-box; background:#DCEFF1; border:2px solid #0E7C8A; border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:4px"><p style="font-size:30px; font-weight:600">2 · Codificar</p><p class="note mono">S(x) = Ry(x₀)Rz(x₁)</p></div>
+<div style="position:absolute; left:692px; top:120px; width:280px; height:160px; box-sizing:border-box; background:#FBE5CF; border:2px solid #E07A1F; border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:4px"><p style="font-size:30px; font-weight:600">3 · Entrenables</p><p class="note mono">W(θ) = Rz Ry Rz</p></div>
+<div style="position:absolute; left:1038px; top:120px; width:280px; height:160px; box-sizing:border-box; background:#DCEFF1; border:2px solid #0E7C8A; border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:4px"><p style="font-size:30px; font-weight:600">4 · Medir</p><p class="note mono">P(1) = (1 − ⟨Z⟩)/2</p></div>
+<div style="position:absolute; left:1384px; top:120px; width:280px; height:160px; box-sizing:border-box; background:#FDFCF9; border:2px solid #B9B4A8; border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:4px"><p style="font-size:30px; font-weight:600">5 · Costo</p><p class="note">entropía cruzada vs etiqueta y</p></div>
+<x-connector x1="280" y1="200" x2="346" y2="200" style="color:#46536A; border-width:3px"></x-connector>
+<x-connector x1="626" y1="200" x2="692" y2="200" style="color:#46536A; border-width:3px"></x-connector>
+<x-connector x1="972" y1="200" x2="1038" y2="200" style="color:#46536A; border-width:3px"></x-connector>
+<x-connector x1="1318" y1="200" x2="1384" y2="200" style="color:#46536A; border-width:3px"></x-connector>
+<x-connector x1="1524" y1="280" x2="1524" y2="400" head="none" style="color:#B8600F; border-width:4px"></x-connector>
+<x-connector x1="1524" y1="400" x2="832" y2="400" head="none" style="color:#B8600F; border-width:4px"></x-connector>
+<x-connector x1="832" y1="400" x2="832" y2="280" style="color:#B8600F; border-width:4px"></x-connector>
+<p class="pill" style="position:absolute; left:346px; top:30px; width:626px; box-sizing:border-box; text-align:center">× L veces = data re-uploading</p>
+<p style="position:absolute; left:880px; top:416px; width:620px; font-size:28px; font-weight:600; color:#B8600F">6 · Optimizador clásico: θ ← θ − η ∇C</p>
+<p class="note" style="position:absolute; left:880px; top:462px; width:620px">gradiente por parameter-shift (2 circuitos por parámetro)</p>
+</div>
+<p class="lead rise" style="--i:1">Pasos 2–4: <span class="hl">procesador cuántico</span>. Pasos 5–6: <span class="warm">computador clásico</span>. Modelo híbrido.</p>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Recorrer el lazo de izquierda a derecha. (1) Un dato x, un punto en el plano escalado a ángulos. (2) Se codifica como rotaciones Ry(x0) y Rz(x1). (3) Se aplican rotaciones con parámetros entrenables θ. Los pasos 2 y 3 se repiten L veces: eso es data re-uploading. (4) Se mide ⟨Z⟩ y se convierte en probabilidad de clase 1 con la regla de Born. (5) Se calcula el costo contra la etiqueta real. (6) Un optimizador clásico actualiza θ y se vuelve a empezar. Lo cuántico solo calcula; el aprendizaje es clásico.</aside>
+</section>

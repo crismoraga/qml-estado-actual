@@ -1,0 +1,18 @@
+<section id="barren" style="gap:36px">
+<div class="head">
+<p class="eyebrow">03 · Comparación · El gran límite</p>
+<h2 class="t">Barren plateaus: el gradiente desaparece al crecer el circuito</h2>
+</div>
+<div class="row" style="gap:48px; align-items:center">
+<div class="fig fade" style="--i:0; width:790px; flex:none">
+<img src="/_blob/05273abafc674c9dae75fdff920222de" alt="Varianza del gradiente versus número de qubits en escala logarítmica: cae rápido con costo global y lento con costo local" style="width:746px; height:500px; object-fit:contain">
+</div>
+<div class="col grow" style="gap:28px">
+<div class="col rise" style="--i:1; gap:4px"><p class="big o">÷ 4</p><p class="txt">varianza del gradiente por cada qubit extra (costo global, circuito profundo)</p></div>
+<div class="col rise" style="--i:2; gap:4px"><p class="big" style="font-size:96px">÷ 1.6</p><p class="txt">con costo local y poca profundidad: el arreglo práctico (Cerezo 2021)</p></div>
+<p class="txt rise" style="--i:3"><span class="warm">Con 50 qubits</span> harían falta del orden de 10³⁰ shots para distinguir el gradiente del ruido.</p>
+</div>
+</div>
+<div class="footer"><p>McClean et al., Nat. Commun. 9 (2018) · simulación propia, n = 2…8, 200 muestras</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Esta es la desventaja más importante de los modelos variacionales, y la medimos nosotros mismos. Tomamos circuitos al azar de 2 a 8 qubits y medimos cuánto varía el gradiente. Con costo global y circuito profundo, la varianza se divide por ~4 con cada qubit: el paisaje de costo se vuelve plano, un “plateau” estéril. Extrapolando, con 50 qubits haría falta un número astronómico de mediciones para ver hacia dónde bajar. El arreglo que propone la literatura (Cerezo et al., 2021): costos locales y circuitos poco profundos, que en nuestro experimento caen solo ÷1.6 por qubit. Por eso los modelos útiles hoy son pequeños.</aside>
+</section>

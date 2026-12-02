@@ -2,12 +2,12 @@
 
 ## Estado actual
 
-✅ **Hecho:** documentos, código, tests y CI, los 7 notebooks, figuras reproducibles, aplicaciones verificadas, slides (PDF) e informe.
+✅ **Hecho:** documentos, código, tests y CI, los 7 notebooks, figuras reproducibles, aplicaciones verificadas, presentación de 31 slides (PDF, HTML offline e interactiva) con guion por presentador, preguntas frecuentes e informe.
 ⏳ **Pendiente (requiere personas o una cuenta):** crear la cuenta IBM y correr el Acto 4 en una QPU real (`scripts/reproducir.py --qpu`), invitar al compañero, repartir los bloques de la exposición y hacer dos ensayos cronometrados.
 
 El plan de abajo queda como guía para estudiar y ensayar: cada integrante debe poder explicar cualquier slide.
 
-**A** = integrante A (por defecto: teoría, documentos, slides) · **B** = integrante B (por defecto: código, notebooks, IBM). Ambos revisan el trabajo del otro vía Pull Request. Cada tarea tiene su issue en GitHub (milestones S1–S4).
+**A** = Karime Jarufe (fundamentos, comparación, aplicaciones) · **B** = Cristóbal Moraga (modelos, código, demo e IBM). Ambos revisan el trabajo del otro vía Pull Request. Cada tarea tiene su issue en GitHub (milestones S1–S4).
 
 ## Semana 1 — Fundamentos y entorno
 
@@ -40,7 +40,7 @@ El plan de abajo queda como guía para estudiar y ensayar: cada integrante debe 
 
 | Tarea | Quién | Entregable |
 |---|---|---|
-| Slides finales (Marp → PDF/PPTX) | A | `slides/presentacion.md` + PDF |
+| Slides finales (HTML/PDF + versión interactiva) | A | `slides/deck/` → `scripts/build_slides.py --pdf` |
 | Notebook 99 de demo limpio, con los 4 actos | B | `notebooks/99_demo_en_vivo.ipynb` |
 | 2 ensayos completos cronometrados + plan B sin internet | A + B | checklist de `docs/07` marcado |
 

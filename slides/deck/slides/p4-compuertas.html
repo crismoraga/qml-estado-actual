@@ -1,0 +1,18 @@
+<section id="p4-compuertas">
+<div class="head">
+<p class="eyebrow">Principio 4 · Libro §5.1, §5.4.1 y §5.5</p>
+<h2 class="t">Las compuertas son rotaciones: las “perillas” del modelo</h2>
+</div>
+<div class="cards">
+<div class="card top-teal rise" style="--i:0"><h3>R<span style="color:#0E7C8A">y</span>(α)</h3><p class="formula sm">[cos α/2  −sin α/2]<br>[sin α/2   cos α/2]</p><p class="txt">Gira el punto entre los polos: cambia P(0) y P(1).</p></div>
+<div class="card rise" style="--i:1"><h3>R<span style="color:#0E7C8A">z</span>(α)</h3><p class="formula sm">diag(e^(−iα/2), e^(iα/2))</p><p class="txt">Gira alrededor del eje vertical: cambia la fase relativa.</p></div>
+<div class="card rise" style="--i:2"><h3>CZ / CNOT</h3><p class="formula sm">|11⟩ → −|11⟩</p><p class="txt">Compuertas de 2 qubits que crean entrelazamiento.</p></div>
+</div>
+<div class="row rise" style="--i:3; gap:32px">
+<p class="pill n" style="white-space:nowrap">U†U = I: reversibles (§5.1)</p>
+<p class="pill n" style="white-space:nowrap">1 qubit = Rz·Ry·Rz (§5.4.1)</p>
+<p class="pill n" style="white-space:nowrap">+ CNOT = universal (§5.5)</p>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Entre mediciones, un estado solo puede evolucionar por transformaciones unitarias (5.1): son reversibles y conservan la norma. Las compuertas que usamos son rotaciones: Ry mueve el punto entre los polos (cambia las probabilidades) y Rz gira alrededor del eje vertical (cambia la fase relativa). Resultado clave del libro (5.4.1): cualquier compuerta de 1 qubit se escribe como Rz·Ry·Rz, así que 3 ángulos bastan para cualquier rotación. Con CNOT/CZ forman un conjunto universal (5.5). Los ángulos de estas rotaciones son exactamente los “pesos” θ que se entrenan.</aside>
+</section>

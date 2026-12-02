@@ -1,0 +1,16 @@
+<section id="circuito">
+<div class="head">
+<p class="eyebrow">02 · Modelos · Nuestro modelo</p>
+<h2 class="t">Un clasificador de un solo qubit (L = 2)</h2>
+</div>
+<div class="fig fade" style="--i:0; padding:28px 32px">
+<img src="/_blob/7bfaf1e87a65a28be613122110644912" alt="Circuito de 1 qubit: bloque Rz Ry Rz entrenable, luego dos repeticiones de Ry(x0) Rz(x1) seguidas de Rz Ry Rz entrenables, separadas por barreras" style="width:1600px; height:166px; object-fit:contain">
+</div>
+<div class="cards">
+<div class="card rise" style="--i:1; gap:10px"><p class="pill">Teal · Ry(x₀) Rz(x₁)</p><h3>Bloque de datos</h3><p class="txt">El punto entra como dos ángulos de rotación. Se repite en cada capa.</p></div>
+<div class="card rise" style="--i:2; gap:10px"><p class="pill n">Azul · Rz Ry Rz(θ)</p><h3>Bloque entrenable</h3><p class="txt">Una rotación general (libro §5.4.1): 3 ángulos por capa.</p></div>
+<div class="card top-orange rise" style="--i:3; gap:10px"><p class="pill o">Parámetros</p><h3 class="mono">3 · (L + 1)</h3><p class="txt">L = 5 → solo 18 números. Sin compuertas de 2 qubits.</p></div>
+</div>
+<div class="footer"><p>Pérez-Salinas et al., Quantum 4, 226 (2020) · circuito real del repositorio</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Este es el circuito real que usamos, dibujado por Qiskit. Primero un bloque entrenable, luego L repeticiones de [bloque de datos + bloque entrenable]. Las barras naranjas separan las capas. Con L = 5 el modelo tiene 18 parámetros. Detalle importante para el hardware: es un circuito de un solo qubit, sin compuertas de 2 qubits, que son la principal fuente de error en los chips actuales. Por eso es ideal para correr en una QPU real. La idea viene del paper de Pérez-Salinas y coautores (2020), que demostró que un solo qubit con re-uploading es un clasificador universal.</aside>
+</section>

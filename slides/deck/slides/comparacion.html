@@ -1,0 +1,18 @@
+<section id="comparacion">
+<div class="head">
+<p class="eyebrow">03 · Comparación</p>
+<h2 class="t">Cuántico vs clásico: otra familia de funciones, otro costo</h2>
+</div>
+<table class="tb rise" style="--i:0; font-size:27px">
+<tr><th style="width:20%">Dimensión</th><th style="width:34%">ML clásico</th><th>ML cuántico (VQC / kernel)</th></tr>
+<tr><td>Espacio</td><td>Vectores en ℝᵈ, en memoria</td><td>Estados en dimensión 2ⁿ, solo mientras corre el circuito (§3.1.3)</td></tr>
+<tr><td>No linealidad</td><td>Activaciones (ReLU, sigmoide)</td><td>Codificación trigonométrica + regla de Born; la evolución es lineal (§5.1)</td></tr>
+<tr><td>Salida</td><td>Número exacto</td><td>Estimación con shots, error ~1/√N (§2.3)</td></tr>
+<tr><td>Gradiente</td><td>Backprop: una pasada</td><td>Parameter-shift: 2 circuitos por parámetro (§5.1.1)</td></tr>
+<tr><td>Paisaje</td><td>Mínimos locales, manejables</td><td>Barren plateaus: el gradiente se anula al crecer n</td></tr>
+<tr><td>Ruido</td><td>Redondeo de punto flotante</td><td>Decoherencia y errores de compuerta (§10.4.4)</td></tr>
+<tr><td>Escala hoy</td><td>Miles de millones de parámetros</td><td>Decenas de qubits útiles, decenas de parámetros</td></tr>
+</table>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime retoma. La tabla resume en qué se parecen y en qué no. Puntos a destacar: (1) la no linealidad no viene de activaciones: la evolución cuántica es lineal, y lo no lineal viene de cómo se codifica el dato y de la regla de Born; (2) la salida nunca es exacta, siempre es una estimación con shots; (3) el gradiente es caro (2 circuitos por parámetro) y (4) aparece un problema que el ML clásico no tiene: los barren plateaus, que veremos en dos slides. Mensaje: no es “una red neuronal más rápida”, es otra familia de funciones con otro costo.</aside>
+</section>

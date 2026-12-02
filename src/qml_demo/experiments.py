@@ -18,7 +18,7 @@ from .circuits import kernel_feature_map
 from .classical import baselines, fit_and_score
 from .data import Dataset, load_dataset
 from .models import VQC, expectation_to_proba, expectation_z, kernel_matrix, train_vqc
-from .plotting import CMAP, comparison_grid, make_grid, plot_decision_boundary
+from .plotting import CMAP, INK, ORANGE, SEQ, comparison_grid, make_grid, plot_decision_boundary
 
 ROOT = Path(__file__).resolve().parents[2]
 FIG = ROOT / "results" / "figures"
@@ -59,6 +59,19 @@ def fourier_intuition(seed: int = 3) -> dict:
     _save(fig, "acto1_fourier.png")
     plt.close(fig)
     return {"max_frequency_by_L": max_freq}
+
+
+def circuit_figure(n_layers: int = 2) -> Path:
+    """Dibujo del circuito de re-uploading para las slides."""
+    from .circuits import reuploading_circuit
+
+    fig = reuploading_circuit(n_layers).draw(
+        "mpl", fold=-1, style={"backgroundcolor": "#FDFCF9", "textcolor": INK, "gatetextcolor": "#FDFCF9",
+                               "displaycolor": {"ry": ["#0E7C8A", "#FDFCF9"], "rz": ["#1F3B73", "#FDFCF9"]},
+                               "barrierfacecolor": "#E07A1F"})
+    path = _save(fig, f"circuito_reupload_L{n_layers}.png")
+    plt.close(fig)
+    return path
 
 
 # --------------------------------------------------------------------------- #
@@ -136,7 +149,7 @@ def kernel_study(name: str = "moons") -> dict:
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.8))
     for ax, scale in zip(axes, (0.25, 0.5, 1.0)):
         K = kernel_matrix(kernel_feature_map(KERNEL_REPS), ds.X_train[:60] * scale)
-        im = ax.imshow(K, cmap="viridis", vmin=0, vmax=1)
+        im = ax.imshow(K, cmap=SEQ, vmin=0, vmax=1)
         ax.set_title(f"escala = {scale}")
         ax.set_xticks([]), ax.set_yticks([])
     fig.colorbar(im, ax=axes, shrink=0.8)
@@ -164,7 +177,7 @@ def shots_study(name: str = "moons", L: int = 5, seed: int = 0) -> dict:
         accs.append(float(np.mean(trials)))
     fig, ax = plt.subplots(figsize=(6, 3.5))
     ax.semilogx(shots_list, accs, "o-", base=2)
-    ax.axhline(model.score(ds.X_test, ds.y_test), ls="--", c="gray", label="ideal (∞ shots)")
+    ax.axhline(model.score(ds.X_test, ds.y_test), ls="--", c=ORANGE, label="ideal (∞ shots)")
     ax.set(xlabel="shots por punto", ylabel="accuracy (test)", title="Error de muestreo: la QPU solo entrega estimaciones")
     ax.legend()
     _save(fig, "shots_accuracy.png")
@@ -182,8 +195,8 @@ def noise_study(name: str = "moons", L: int = 5, shots: int = 1024) -> dict:
     acc_noisy = float(np.mean((expectation_to_proba(exp_noisy) >= 0.5) == ds.y_test))
     exp_ideal = expectation_z(ds.X_test, model.theta)
     fig, ax = plt.subplots(figsize=(4.5, 4.5))
-    ax.scatter(exp_ideal, exp_noisy, c=ds.y_test, cmap=CMAP, edgecolors="k", s=20)
-    ax.plot([-1, 1], [-1, 1], "k--", lw=1)
+    ax.scatter(exp_ideal, exp_noisy, c=ds.y_test, cmap=CMAP, edgecolors=INK, linewidths=0.6, s=24)
+    ax.plot([-1, 1], [-1, 1], "--", color=INK, lw=1)
     ax.set(xlabel="⟨Z⟩ ideal", ylabel=f"⟨Z⟩ con ruido ({backend.name})", title="Acto 3: ideal vs ruido realista")
     _save(fig, "acto3_ruido.png")
     plt.close(fig)
@@ -231,9 +244,9 @@ def plot_qpu_vs_sim(job_path) -> Path:
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 4.2))
     model = VQC(n_layers=theta.shape[0] - 1, theta=theta)
     plot_decision_boundary(a1, model.predict_proba, ds.X_test, ds.y_test, "Simulador ideal", grid=60)
-    a2.contourf(xx, yy, p_hw, levels=20, cmap=CMAP, alpha=0.35, vmin=0, vmax=1)
-    a2.contour(xx, yy, p_hw, levels=[0.5], colors="k", linewidths=1)
-    a2.scatter(ds.X_test[:, 0], ds.X_test[:, 1], c=ds.y_test, cmap=CMAP, edgecolors="k", s=18)
+    a2.contourf(xx, yy, p_hw, levels=20, cmap=CMAP, alpha=0.6, vmin=0, vmax=1)
+    a2.contour(xx, yy, p_hw, levels=[0.5], colors=INK, linewidths=1.4)
+    a2.scatter(ds.X_test[:, 0], ds.X_test[:, 1], c=ds.y_test, cmap=CMAP, edgecolors=INK, linewidths=0.6, s=22)
     a2.set_xticks([]), a2.set_yticks([])
     a2.set_title(f"Medido en {data['backend']} ({grid}×{grid} puntos, {data.get('shots', '?')} shots)", fontsize=10)
     out = _save(fig, f"{Path(job_path).stem}.png")

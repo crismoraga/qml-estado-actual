@@ -1,0 +1,880 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><title>QML hoy — Machine Learning cuántico</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"><style>
+* { margin: 0 }
+html, body { background: #0B1222; }
+body { font: 32px/1.2 sans-serif; }
+body > section { width: 1920px; height: 1080px; overflow: hidden; box-sizing: border-box; position: relative; isolation: isolate; }
+h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+.dark table, .dark th, .dark td { border-color: #fff3 }
+x-shape, x-icon, x-embed, x-connector { display: block }
+aside { display: none }
+/* modo presentación */
+body.present > section { position: absolute; left: 50%; top: 50%; transform-origin: center; display: none !important; }
+body.present > section.on { display: flex !important; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 30vh; overflow: auto; background: #111c; color: #eee;
+  font: 18px/1.4 system-ui, sans-serif; padding: 12px 20px; display: none; z-index: 10 }
+#notes.on { display: block }
+#hud { position: fixed; right: 12px; top: 8px; color: #8A97AE; font: 14px system-ui, sans-serif; z-index: 10 }
+@media print {
+  @page { size: 1920px 1080px; margin: 0 }
+  html, body { background: none }
+  body > section, body.present > section { display: flex !important; position: relative !important; transform: none !important; left: 0 !important; top: 0 !important; page-break-after: always; break-after: page }
+  #notes, #hud { display: none !important }
+  * { animation: none !important; transition: none !important }
+}
+
+:root {
+  --ink: #0F1A2E;
+  --paper: #F5F3EE;
+  --card: #FDFCF9;
+  --line: #E2DED3;
+  --soft: #46536A;
+  --teal: #0E7C8A;
+  --orange: #B8600F;
+  --orange-hi: #E07A1F;
+  --navy: #1F3B73;
+  --sky: #7FD1DC;
+  --amber: #F2A541;
+  --dsoft: #B9C6DC;
+  --dcard: #17243D;
+  --formula: #ECE8DE;
+}
+
+body {
+  font-family: 'IBM Plex Sans', Arial, sans-serif;
+  color: var(--ink);
+  font-size: 30px;
+  line-height: 1.4;
+}
+
+section {
+  counter-increment: page;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+section.dark { background: var(--ink); color: var(--paper); }
+section.accent { background: var(--teal); color: var(--card); }
+
+/* ---------- Tipografía ---------- */
+.head { display: flex; flex-direction: column; gap: 16px; }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.dark .eyebrow { color: var(--sky); }
+.accent .eyebrow { color: #D6F1F4; }
+
+h1.display {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 160px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -5px;
+}
+
+h2.t {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -1px;
+}
+
+h2.statement {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 88px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.lead { font-size: 32px; line-height: 1.4; color: var(--soft); }
+.dark .lead { color: var(--dsoft); }
+.accent .lead { color: #E3F4F6; }
+
+.txt { font-size: 28px; line-height: 1.4; color: var(--soft); }
+.dark .txt { color: var(--dsoft); }
+
+.hl { color: var(--teal); font-weight: 600; }
+.dark .hl { color: var(--sky); }
+.warm { color: var(--orange); font-weight: 600; }
+.dark .warm { color: var(--amber); }
+
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+/* ---------- Bloques ---------- */
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+
+.cards { display: flex; gap: 32px; }
+.card {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 4px 24px rgba(15, 26, 46, .05);
+}
+.dark .card { background: var(--dcard); border: 1px solid rgba(255, 255, 255, .12); box-shadow: none; }
+.card.top-teal { border-top: 6px solid var(--teal); }
+.card.top-orange { border-top: 6px solid var(--orange-hi); }
+
+.card .txt { font-size: 28px; }
+
+.num {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--teal);
+}
+.dark .num { color: var(--sky); }
+
+.big {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 140px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -4px;
+  color: var(--teal);
+}
+.dark .big { color: var(--sky); }
+.big.o { color: var(--orange); }
+.dark .big.o { color: var(--amber); }
+
+.formula {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 36px;
+  line-height: 1.35;
+  background: var(--formula);
+  border-radius: 16px;
+  padding: 28px 40px;
+  color: var(--ink);
+}
+.dark .formula { background: var(--dcard); color: var(--paper); }
+.formula.sm { font-size: 30px; padding: 22px 32px; }
+
+.pill {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  font-weight: 600;
+  padding: 6px 18px;
+  border-radius: 40px;
+  background: #DCEFF1;
+  color: #0B5F6A;
+  align-self: flex-start;
+}
+.pill.o { background: #FBE5CF; color: #7A3F0A; }
+.pill.n { background: #DDE3EF; color: #1F3B73; }
+
+.fig {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.note { font-size: 24px; line-height: 1.35; color: #6B7385; }
+.dark .note { color: #8A97AE; }
+
+/* ---------- Tablas ---------- */
+table.tb { font-size: 26px; color: var(--ink); width: 100%; }
+.dark table.tb { color: var(--paper); }
+
+/* ---------- Pie de página ---------- */
+.footer {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  width: 1664px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  color: #747C8D;
+}
+.dark .footer { color: #8A97AE; }
+.accent .footer { color: #D6F1F4; }
+.pg::after { content: counter(page); }
+
+/* ---------- Movimiento ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@keyframes fadein {
+  from { opacity: 0; }
+}
+.rise { animation: rise .6s ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+.fade { animation: fadein .8s ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+.fragment { opacity: 0; transform: translateY(16px); transition: opacity .4s ease-out, transform .4s ease-out; }
+.fragment.visible { opacity: 1; transform: none; }
+</style></head><body><section id="cover" class="dark" style="justify-content:center; gap:40px" data-transition="fade">
+<svg aria-label="" style="position:absolute; left:1080px; top:90px" width="900" height="900" viewBox="0 0 900 900">
+<circle cx="450" cy="450" r="330" fill="none" stroke="#7FD1DC" stroke-opacity="0.35" stroke-width="3"/>
+<ellipse cx="450" cy="450" rx="330" ry="96" fill="none" stroke="#7FD1DC" stroke-opacity="0.35" stroke-width="3"/>
+<ellipse cx="450" cy="450" rx="96" ry="330" fill="none" stroke="#7FD1DC" stroke-opacity="0.18" stroke-width="2"/>
+<ellipse cx="450" cy="450" rx="330" ry="96" fill="none" stroke="#F2A541" stroke-opacity="0.55" stroke-width="2" transform="rotate(-35 450 450)"/>
+<line x1="450" y1="100" x2="450" y2="800" stroke="#B9C6DC" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="8 10"/>
+<line x1="100" y1="450" x2="800" y2="450" stroke="#B9C6DC" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="8 10"/>
+<line x1="450" y1="450" x2="640" y2="215" stroke="#F2A541" stroke-width="8" stroke-linecap="round"/>
+<circle cx="640" cy="215" r="18" fill="#F2A541"/>
+<circle cx="450" cy="450" r="10" fill="#7FD1DC"/>
+<circle cx="450" cy="120" r="8" fill="#7FD1DC"/>
+<circle cx="450" cy="780" r="8" fill="#7FD1DC"/>
+</svg>
+<p class="eyebrow rise" style="--i:0">Computación Cuántica · Proyecto final</p>
+<h1 class="display rise" style="--i:1; width:1000px">QML hoy</h1>
+<p class="rise" style="--i:2; width:940px; font-family:'Space Grotesk', Arial, sans-serif; font-size:48px; line-height:1.2; color:#E8ECF4">Modelos de Machine Learning cuántico: qué son, cómo funcionan y qué pueden (y no pueden) hacer</p>
+<div class="row rise" style="--i:3; gap:56px; align-items:flex-start">
+<div class="col" style="gap:4px">
+<p style="font-size:32px; font-weight:600; color:#F5F3EE">Cristóbal Moraga</p>
+<p class="note">Modelos · Demo</p>
+</div>
+<div class="col" style="gap:4px">
+<p style="font-size:32px; font-weight:600; color:#F5F3EE">Karime Jarufe</p>
+<p class="note">Fundamentos · Comparación</p>
+</div>
+</div>
+<div class="footer">
+<p>Base teórica: Rieffel &amp; Polak, Quantum Computing: A Gentle Introduction (2011)</p>
+<p>Diciembre 2026</p>
+</div>
+<aside>Cristóbal abre. Saludo y presentación de ambos. Frase de entrada: “Hoy vamos a responder una pregunta simple: ¿qué pasa si la calculadora de un modelo de machine learning es un circuito cuántico?”. Anunciar que la charla termina con una demo en vivo que corre en simulador y en hardware de IBM. Duración total objetivo: 25 minutos de exposición + 10 de demo. El dibujo de la derecha es una esfera de Bloch: la vamos a usar como hilo conductor.</aside>
+</section>
+
+<section id="agenda">
+<div class="head">
+<p class="eyebrow">Agenda</p>
+<h2 class="t">Seis partes, de la teoría al hardware real</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:28px">
+<div class="card rise" style="padding:32px 36px; --i:0; gap:10px"><div class="row" style="gap:20px; align-items:baseline"><p class="num">01</p><h3>Fundamentos</h3></div><p class="txt">Los 4 principios del libro que usa un modelo cuántico</p><p class="pill">Karime · 6 min</p></div>
+<div class="card rise" style="padding:32px 36px; --i:1; gap:10px"><div class="row" style="gap:20px; align-items:baseline"><p class="num">02</p><h3>Modelos QML</h3></div><p class="txt">Qué familias existen y cómo funciona un clasificador</p><p class="pill">Cristóbal · 7 min</p></div>
+<div class="card rise" style="padding:32px 36px; --i:2; gap:10px"><div class="row" style="gap:20px; align-items:baseline"><p class="num">03</p><h3>Comparación</h3></div><p class="txt">Cuántico vs clásico, ventajas, mitos y límites</p><p class="pill">Karime · 6 min</p></div>
+<div class="card rise" style="padding:32px 36px; --i:3; gap:10px"><div class="row" style="gap:20px; align-items:baseline"><p class="num">04</p><h3>Aplicaciones</h3></div><p class="txt">Cinco casos reales, con su grado de madurez</p><p class="pill">Karime · 2 min</p></div>
+<div class="card top-orange rise" style="padding:32px 36px; --i:4; gap:10px"><div class="row" style="gap:20px; align-items:baseline"><p class="num" style="color:#B8600F">05</p><h3>Demo en vivo</h3></div><p class="txt">Quirk, Qiskit y un procesador IBM, en 4 actos</p><p class="pill o">Ambos · 10 min</p></div>
+<div class="card rise" style="padding:32px 36px; --i:5; gap:10px"><div class="row" style="gap:20px; align-items:baseline"><p class="num">06</p><h3>Cierre</h3></div><p class="txt">Conclusiones, preguntas y cómo reproducirlo</p><p class="pill">Ambos · 3 min</p></div>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Recorrer rápido las seis partes. Remarcar el reparto: Karime explica la base física (libro) y la comparación; Cristóbal explica los modelos y conduce la demo. La demo está en el bloque 5 y es en vivo, con respaldo pregrabado. Tiempo total ≈ 34 min.</aside>
+</section>
+
+<section id="pregunta" class="accent" style="justify-content:center; gap:48px">
+<p class="eyebrow rise" style="--i:0">La pregunta guía</p>
+<h2 class="statement rise" style="--i:1; width:1560px">¿Qué gana y qué pierde un modelo de machine learning si su “calculadora” es un circuito cuántico?</h2>
+<p class="lead rise" style="--i:2; width:1300px">Respuesta corta: gana una forma nueva de representar funciones; pierde velocidad, precisión y escala. La respuesta larga es esta charla.</p>
+<div class="footer"><p>Rieffel &amp; Polak §13.1: el aprendizaje cuántico como área propia de la computación cuántica</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Dejar la pregunta en el aire unos segundos. Adelantar la tesis honesta de la charla: no venimos a vender ventaja cuántica, sino a mostrar qué se puede y qué no se puede hacer hoy. El libro (sección 13.1) presenta la “quantum learning theory” como un marco que une Shor, Grover y el aprendizaje de conceptos. Paso a Karime para los fundamentos.</aside>
+</section>
+
+<section id="ml-clasico">
+<div class="head">
+<p class="eyebrow">01 · Fundamentos</p>
+<h2 class="t">Machine learning en una diapositiva</h2>
+</div>
+<div class="cards">
+<div class="card top-teal rise" style="--i:0"><p class="num">1</p><h3>Modelo</h3><p class="formula sm">ŷ = f(x; θ)</p><p class="txt">Una familia de funciones con perillas θ (pesos).</p></div>
+<div class="card rise" style="--i:1"><p class="num">2</p><h3>Costo</h3><p class="formula sm">C(θ) = Σ ℓ(ŷ, y)</p><p class="txt">Mide cuánto se equivoca el modelo con los datos.</p></div>
+<div class="card rise" style="--i:2"><p class="num">3</p><h3>Optimizador</h3><p class="formula sm">θ ← θ − η ∇C</p><p class="txt">Ajusta las perillas para bajar el costo.</p></div>
+</div>
+<p class="lead rise" style="--i:3">El ML cuántico cambia <span class="hl">solo la caja 1</span>: f(x; θ) se calcula preparando y midiendo un estado cuántico. El costo y el optimizador siguen siendo clásicos.</p>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Recordar el esquema de cualquier modelo de ML: un modelo con parámetros, un costo y un optimizador. La idea clave para toda la charla: en QML se reemplaza SOLO la caja 1 por un circuito cuántico. Por eso se habla de modelos “híbridos”: la parte cuántica calcula, la parte clásica aprende. Para entender esa caja necesitamos cuatro principios del libro.</aside>
+</section>
+
+<section id="p1-bloch">
+<div class="head">
+<p class="eyebrow">Principio 1 · Libro §2.2 y §2.5.2</p>
+<h2 class="t">Un qubit es un punto sobre una esfera</h2>
+</div>
+<div class="row" style="gap:64px; align-items:center">
+<div class="col grow" style="gap:28px">
+<p class="formula rise" style="--i:0">|ψ⟩ = cos(θ/2)|0⟩ + eⁱᵠ sin(θ/2)|1⟩</p>
+<div class="col rise" style="--i:1; gap:18px">
+<p class="txt"><span class="hl">Estado:</span> un vector unitario de ℂ², con |a|² + |b|² = 1.</p>
+<p class="txt"><span class="hl">Esfera de Bloch:</span> salvo una fase global (que no se puede medir, §2.5.1), cada estado es un punto definido por dos ángulos θ y φ.</p>
+<p class="txt"><span class="hl">Polos:</span> |0⟩ arriba, |1⟩ abajo. El ecuador son las superposiciones 50/50, como |+⟩.</p>
+<p class="txt"><span class="warm">Para el modelo:</span> “aprender” será mover este punto con rotaciones.</p>
+</div>
+</div>
+<div class="fade" style="--i:1; position:relative; width:620px; height:620px">
+<svg style="position:absolute; left:0; top:0" width="620" height="620" viewBox="0 0 620 620" aria-label="Esfera de Bloch con el estado ψ entre los polos 0 y 1">
+<circle cx="310" cy="320" r="240" fill="#FDFCF9" stroke="#1F3B73" stroke-width="3"/>
+<ellipse cx="310" cy="320" rx="240" ry="70" fill="none" stroke="#1F3B73" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="8 8"/>
+<line x1="310" y1="70" x2="310" y2="570" stroke="#46536A" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="60" y1="320" x2="560" y2="320" stroke="#46536A" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="310" y1="320" x2="440" y2="150" stroke="#E07A1F" stroke-width="7" stroke-linecap="round"/>
+<circle cx="440" cy="150" r="14" fill="#E07A1F"/>
+<path d="M 310 230 A 90 90 0 0 1 365 248" fill="none" stroke="#0E7C8A" stroke-width="4"/>
+<circle cx="310" cy="80" r="9" fill="#0E7C8A"/>
+<circle cx="310" cy="560" r="9" fill="#0E7C8A"/>
+<circle cx="310" cy="320" r="7" fill="#1F3B73"/>
+</svg>
+<p class="mono" style="position:absolute; left:330px; top:16px; width:90px; font-size:36px; font-weight:600; color:#0E7C8A">|0⟩</p>
+<p class="mono" style="position:absolute; left:330px; top:566px; width:90px; font-size:36px; font-weight:600; color:#0E7C8A">|1⟩</p>
+<p class="mono" style="position:absolute; left:462px; top:104px; width:100px; font-size:36px; font-weight:600; color:#B8600F">|ψ⟩</p>
+<p class="mono" style="position:absolute; left:334px; top:180px; width:60px; font-size:28px; color:#0E7C8A">θ</p>
+</div>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Un qubit no es “0 y 1 a la vez” en sentido mágico: es un vector unitario en ℂ² (sección 2.2). Como la fase global no se puede observar (2.5.1), todos los estados posibles caben en la superficie de una esfera: la esfera de Bloch (2.5.2). Polo norte = |0⟩, polo sur = |1⟩, ecuador = superposiciones 50/50. Mensaje para lo que viene: entrenar un modelo cuántico de 1 qubit consiste en mover este punto con rotaciones hasta que la medición dé la respuesta correcta.</aside>
+</section>
+
+<section id="p2-multiqubit">
+<div class="head">
+<p class="eyebrow">Principio 2 · Libro §3.1.3 y §3.2</p>
+<h2 class="t">n qubits viven en un espacio de dimensión 2ⁿ</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:28px">
+<div class="card rise" style="--i:0; gap:8px"><p class="txt mono">n = 1</p><p class="big" style="font-size:96px">2</p><p class="txt">amplitudes</p></div>
+<div class="card rise" style="--i:1; gap:8px"><p class="txt mono">n = 10</p><p class="big" style="font-size:96px">1 024</p><p class="txt">amplitudes</p></div>
+<div class="card rise" style="--i:2; gap:8px"><p class="txt mono">n = 50</p><p class="big" style="font-size:96px">10¹⁵</p><p class="txt">≈ 18 petabytes en una laptop</p></div>
+<div class="card top-orange rise" style="--i:3; gap:8px"><p class="txt mono">n = 300</p><p class="big o" style="font-size:96px">10⁹⁰</p><p class="txt">más que átomos en el universo</p></div>
+</div>
+<div class="row rise" style="--i:4; gap:48px; align-items:center">
+<p class="formula" style="width:760px">|Φ⁺⟩ = (|00⟩ + |11⟩) / √2</p>
+<p class="txt grow"><span class="hl">Entrelazamiento:</span> estados que no se pueden escribir como producto de qubits individuales. Medir uno determina al otro. En los modelos se crea con compuertas CZ o CNOT.</p>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Al juntar qubits, el espacio crece como producto tensorial (3.1.2–3.1.3): n qubits necesitan 2^n amplitudes complejas. Con 50 qubits ya no cabe en un computador normal (10^15 amplitudes × 16 bytes ≈ 18 PB). Esto es lo que se suele llamar “espacio de características enorme” en QML. Pero ojo: tener ese espacio no significa poder leerlo; al medir solo obtenemos un resultado (lo vemos en el principio 3). El entrelazamiento (3.2): el estado de Bell no se separa en dos qubits; en nuestros circuitos aparece con compuertas CZ.</aside>
+</section>
+
+<section id="p3-medicion">
+<div class="head">
+<p class="eyebrow">Principio 3 · Libro §2.3 y §4.3</p>
+<h2 class="t">Medir da un resultado; promediamos con shots</h2>
+</div>
+<div class="row" style="gap:48px">
+<div class="col grow" style="gap:24px">
+<div class="card rise" style="--i:0"><h3>Regla de Born</h3><p class="formula sm">P(0) = |a|²   P(1) = |b|²</p><p class="txt">Al medir, el estado colapsa al resultado obtenido.</p></div>
+<div class="card rise" style="--i:1"><h3>Valor esperado de un observable</h3><p class="formula sm">⟨Z⟩ = ⟨ψ|Z|ψ⟩ = P(0) − P(1) ∈ [−1, 1]</p><p class="txt">Esta es la <span class="hl">salida del modelo</span>.</p></div>
+</div>
+<div class="card top-orange rise" style="--i:2; width:620px; flex:none">
+<h3>Error con N repeticiones (shots)</h3>
+<p class="formula sm">error ≈ 1 / √N</p>
+<table class="tb" style="font-size:28px">
+<tr><th style="width:45%">Shots N</th><th>Error típico</th></tr>
+<tr><td>100</td><td>± 0.10</td></tr>
+<tr><td>1 024</td><td>± 0.03</td></tr>
+<tr><td>10 000</td><td>± 0.01</td></tr>
+</table>
+</div>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Medir un qubit da 0 o 1 con probabilidades |a|² y |b|² (regla de Born, 2.3), y el estado colapsa. Un observable es un operador hermitiano (4.3); su valor esperado ⟨ψ|O|ψ⟩ es el promedio de muchas mediciones. Con O = Z queda ⟨Z⟩ = P(0) − P(1), un número entre −1 y 1: esa es la salida de nuestro modelo. Consecuencia práctica: una QPU nunca entrega ⟨Z⟩ exacto, solo una estimación con N shots y error ~1/√N. Con 1024 shots el error es ~3 centésimas. Esto vuelve en el Acto 3 de la demo.</aside>
+</section>
+
+<section id="p4-compuertas">
+<div class="head">
+<p class="eyebrow">Principio 4 · Libro §5.1, §5.4.1 y §5.5</p>
+<h2 class="t">Las compuertas son rotaciones: las “perillas” del modelo</h2>
+</div>
+<div class="cards">
+<div class="card top-teal rise" style="--i:0"><h3>R<span style="color:#0E7C8A">y</span>(α)</h3><p class="formula sm">[cos α/2  −sin α/2]<br>[sin α/2   cos α/2]</p><p class="txt">Gira el punto entre los polos: cambia P(0) y P(1).</p></div>
+<div class="card rise" style="--i:1"><h3>R<span style="color:#0E7C8A">z</span>(α)</h3><p class="formula sm">diag(e^(−iα/2), e^(iα/2))</p><p class="txt">Gira alrededor del eje vertical: cambia la fase relativa.</p></div>
+<div class="card rise" style="--i:2"><h3>CZ / CNOT</h3><p class="formula sm">|11⟩ → −|11⟩</p><p class="txt">Compuertas de 2 qubits que crean entrelazamiento.</p></div>
+</div>
+<div class="row rise" style="--i:3; gap:32px">
+<p class="pill n" style="white-space:nowrap">U†U = I: reversibles (§5.1)</p>
+<p class="pill n" style="white-space:nowrap">1 qubit = Rz·Ry·Rz (§5.4.1)</p>
+<p class="pill n" style="white-space:nowrap">+ CNOT = universal (§5.5)</p>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Entre mediciones, un estado solo puede evolucionar por transformaciones unitarias (5.1): son reversibles y conservan la norma. Las compuertas que usamos son rotaciones: Ry mueve el punto entre los polos (cambia las probabilidades) y Rz gira alrededor del eje vertical (cambia la fase relativa). Resultado clave del libro (5.4.1): cualquier compuerta de 1 qubit se escribe como Rz·Ry·Rz, así que 3 ángulos bastan para cualquier rotación. Con CNOT/CZ forman un conjunto universal (5.5). Los ángulos de estas rotaciones son exactamente los “pesos” θ que se entrenan.</aside>
+</section>
+
+<section id="receta" class="dark" style="justify-content:center; gap:56px" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Los 4 principios juntos</p>
+<h2 class="statement rise" style="--i:1; width:1600px">Un modelo cuántico = <span style="color:#7FD1DC">codificar</span> los datos como rotaciones, aplicar rotaciones <span style="color:#F2A541">entrenables</span>, <span style="color:#7FD1DC">medir</span> y ajustar.</h2>
+<div class="cards rise" style="--i:2">
+<div class="card" style="gap:8px"><p class="num">1</p><p class="txt">Qubit / Bloch: dónde vive el estado</p></div>
+<div class="card" style="gap:8px"><p class="num">2</p><p class="txt">2ⁿ y entrelazamiento: el espacio</p></div>
+<div class="card" style="gap:8px"><p class="num">3</p><p class="txt">Medición: la salida ⟨Z⟩</p></div>
+<div class="card" style="gap:8px"><p class="num">4</p><p class="txt">Rotaciones: los pesos θ</p></div>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime → Cristóbal</p><div class="pg"></div></div>
+<aside>Karime cierra la parte de fundamentos con esta frase, que resume todo. Cada principio cumple un rol: el qubit es el registro, el espacio 2^n es donde se representan los datos, la medición da la salida y las rotaciones son los pesos. Pasa la palabra a Cristóbal para ver qué modelos concretos se construyen con estas piezas.</aside>
+</section>
+
+<section id="taxonomia" style="gap:36px">
+<div class="head">
+<p class="eyebrow">02 · Modelos</p>
+<h2 class="t">¿Datos clásicos o cuánticos? ¿Procesador clásico o cuántico?</h2>
+</div>
+<div class="row" style="gap:48px; align-items:stretch">
+<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; width:1060px">
+<div class="card rise" style="--i:0; gap:8px"><p class="num">CC</p><p class="txt">Datos clásicos, procesador clásico. ML de siempre (o “inspirado en lo cuántico”).</p></div>
+<div class="card top-teal rise" style="--i:1; gap:8px"><p class="num">CQ</p><p class="txt"><b>Datos clásicos, procesador cuántico.</b> El caso de esta charla y de la demo.</p></div>
+<div class="card rise" style="--i:2; gap:8px"><p class="num">QC</p><p class="txt">Datos cuánticos, procesador clásico. ML para controlar o calibrar experimentos.</p></div>
+<div class="card top-orange rise" style="--i:3; gap:8px"><p class="num" style="color:#B8600F">QQ</p><p class="txt"><b>Datos cuánticos, procesador cuántico.</b> Donde hoy aparecen ventajas demostradas.</p></div>
+</div>
+<div class="col grow rise" style="--i:4; justify-content:center; gap:24px">
+<p class="lead">Primera letra: <span class="hl">de dónde vienen los datos</span>.</p>
+<p class="lead">Segunda letra: <span class="hl">dónde corre el algoritmo</span>.</p>
+<p class="note">Taxonomía de Aïmeur, Brassard y Gambs (2006), popularizada por Schuld y Petruccione (2018).</p>
+</div>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Antes de los modelos, un mapa. QML no es una sola cosa: depende de si los datos son clásicos o cuánticos y de si el procesador es clásico o cuántico. Nuestra demo es CQ: datos clásicos (puntos 2D) procesados por un circuito cuántico. Adelantar la conclusión: las ventajas que hoy están demostradas aparecen en QQ, cuando los datos ya son cuánticos (por ejemplo, salidas de un experimento). Volveremos a esto en aplicaciones.</aside>
+</section>
+
+<section id="familias">
+<div class="head">
+<p class="eyebrow">02 · Modelos</p>
+<h2 class="t">Cuatro familias de modelos cuánticos</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:28px">
+<div class="card top-teal rise" style="--i:0; gap:12px">
+<div class="row" style="justify-content:space-between; align-items:center"><h3>Circuitos variacionales</h3><p class="pill">Demo ✓</p></div>
+<p class="txt">VQC / QNN. El circuito calcula ŷ(x; θ) y un optimizador clásico ajusta θ. Con <i>data re-uploading</i>, 1 qubit ya aproxima funciones.</p>
+<p class="note">Madurez: prototipos en hardware · Pérez-Salinas 2020</p>
+</div>
+<div class="card top-teal rise" style="--i:1; gap:12px">
+<div class="row" style="justify-content:space-between; align-items:center"><h3>Kernels cuánticos</h3><p class="pill">Demo ✓</p></div>
+<p class="txt">QSVC. El circuito solo mide similitud k(x, x′) = |⟨φ(x)|φ(x′)⟩|²; quien aprende es una SVM clásica.</p>
+<p class="note">Madurez: prototipos en hardware · Havlíček 2019</p>
+</div>
+<div class="card rise" style="--i:2; gap:12px">
+<div class="row" style="justify-content:space-between; align-items:center"><h3>Generativos (QCBM)</h3><p class="pill n">Mención</p></div>
+<p class="txt">El circuito genera muestras: su distribución es la regla de Born, P(z) = |⟨z|U(θ)|0⟩|².</p>
+<p class="note">Madurez: investigación y pilotos · Benedetti 2019</p>
+</div>
+<div class="card rise" style="--i:3; gap:12px">
+<div class="row" style="justify-content:space-between; align-items:center"><h3>Speedup teórico</h3><p class="pill o">Futuro</p></div>
+<p class="txt">HHL, Grover aplicado a ML. Aceleraciones probadas, pero requieren hardware tolerante a fallos y qRAM.</p>
+<p class="note">Madurez: teoría · algunos “descuantizados” (Tang 2019)</p>
+</div>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Cuatro familias. (1) Variacionales: el análogo cuántico de una red neuronal; es el que vamos a mostrar en la demo. (2) Kernels: el circuito solo calcula similitudes entre datos y la SVM clásica hace el resto; también lo mostramos. (3) Generativos: la medición es un muestreo, así que el circuito “genera” datos; lo mencionamos porque se usó en el caso farmacéutico de aplicaciones. (4) Algoritmos con speedup teórico como HHL: necesitan computadores tolerantes a fallos, que aún no existen, y algunos fueron igualados por algoritmos clásicos (Ewin Tang, 2019).</aside>
+</section>
+
+<section id="lazo" style="gap:40px">
+<div class="head">
+<p class="eyebrow">02 · Modelos · Cómo funciona</p>
+<h2 class="t">El lazo híbrido: el circuito calcula, lo clásico aprende</h2>
+</div>
+<!-- A 0,120,280,160  B 346,120,280,160  C 692,120,280,160  D 1038,120,280,160  E 1384,120,280,160 -->
+<div class="fade" style="--i:0; position:relative; width:1664px; height:500px">
+<div style="position:absolute; left:0; top:120px; width:280px; height:160px; box-sizing:border-box; background:#FDFCF9; border:2px solid #B9B4A8; border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:4px"><p style="font-size:30px; font-weight:600">1 · Dato x</p><p class="note">punto 2D, escalado a [−π, π]</p></div>
+<div style="position:absolute; left:346px; top:120px; width:280px; height:160px; box-sizing:border-box; background:#DCEFF1; border:2px solid #0E7C8A; border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:4px"><p style="font-size:30px; font-weight:600">2 · Codificar</p><p class="note mono">S(x) = Ry(x₀)Rz(x₁)</p></div>
+<div style="position:absolute; left:692px; top:120px; width:280px; height:160px; box-sizing:border-box; background:#FBE5CF; border:2px solid #E07A1F; border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:4px"><p style="font-size:30px; font-weight:600">3 · Entrenables</p><p class="note mono">W(θ) = Rz Ry Rz</p></div>
+<div style="position:absolute; left:1038px; top:120px; width:280px; height:160px; box-sizing:border-box; background:#DCEFF1; border:2px solid #0E7C8A; border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:4px"><p style="font-size:30px; font-weight:600">4 · Medir</p><p class="note mono">P(1) = (1 − ⟨Z⟩)/2</p></div>
+<div style="position:absolute; left:1384px; top:120px; width:280px; height:160px; box-sizing:border-box; background:#FDFCF9; border:2px solid #B9B4A8; border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:4px"><p style="font-size:30px; font-weight:600">5 · Costo</p><p class="note">entropía cruzada vs etiqueta y</p></div>
+<svg style="position:absolute; left:262.0px; top:182.0px" width="102.0" height="36.0"><defs><marker id="h2140547260064" orient="auto" markerWidth="4" markerHeight="4" refX="2" refY="2"><path d="M0 0 L4 2 L0 4 Z" fill="#46536A"/></marker></defs><line x1="18.0" y1="18.0" x2="84.0" y2="18.0" stroke="#46536A" stroke-width="3.0" stroke-linecap="round" marker-end="url(#h2140547260064)"/></svg>
+<svg style="position:absolute; left:608.0px; top:182.0px" width="102.0" height="36.0"><defs><marker id="h2140547260064" orient="auto" markerWidth="4" markerHeight="4" refX="2" refY="2"><path d="M0 0 L4 2 L0 4 Z" fill="#46536A"/></marker></defs><line x1="18.0" y1="18.0" x2="84.0" y2="18.0" stroke="#46536A" stroke-width="3.0" stroke-linecap="round" marker-end="url(#h2140547260064)"/></svg>
+<svg style="position:absolute; left:954.0px; top:182.0px" width="102.0" height="36.0"><defs><marker id="h2140547260064" orient="auto" markerWidth="4" markerHeight="4" refX="2" refY="2"><path d="M0 0 L4 2 L0 4 Z" fill="#46536A"/></marker></defs><line x1="18.0" y1="18.0" x2="84.0" y2="18.0" stroke="#46536A" stroke-width="3.0" stroke-linecap="round" marker-end="url(#h2140547260064)"/></svg>
+<svg style="position:absolute; left:1300.0px; top:182.0px" width="102.0" height="36.0"><defs><marker id="h2140547260064" orient="auto" markerWidth="4" markerHeight="4" refX="2" refY="2"><path d="M0 0 L4 2 L0 4 Z" fill="#46536A"/></marker></defs><line x1="18.0" y1="18.0" x2="84.0" y2="18.0" stroke="#46536A" stroke-width="3.0" stroke-linecap="round" marker-end="url(#h2140547260064)"/></svg>
+<svg style="position:absolute; left:1500.0px; top:256.0px" width="48.0" height="168.0"><line x1="24.0" y1="24.0" x2="24.0" y2="144.0" stroke="#B8600F" stroke-width="4.0" stroke-linecap="round"/></svg>
+<svg style="position:absolute; left:808.0px; top:376.0px" width="740.0" height="48.0"><line x1="716.0" y1="24.0" x2="24.0" y2="24.0" stroke="#B8600F" stroke-width="4.0" stroke-linecap="round"/></svg>
+<svg style="position:absolute; left:808.0px; top:256.0px" width="48.0" height="168.0"><defs><marker id="h2140547260064" orient="auto" markerWidth="4" markerHeight="4" refX="2" refY="2"><path d="M0 0 L4 2 L0 4 Z" fill="#B8600F"/></marker></defs><line x1="24.0" y1="144.0" x2="24.0" y2="24.0" stroke="#B8600F" stroke-width="4.0" stroke-linecap="round" marker-end="url(#h2140547260064)"/></svg>
+<p class="pill" style="position:absolute; left:346px; top:30px; width:626px; box-sizing:border-box; text-align:center">× L veces = data re-uploading</p>
+<p style="position:absolute; left:880px; top:416px; width:620px; font-size:28px; font-weight:600; color:#B8600F">6 · Optimizador clásico: θ ← θ − η ∇C</p>
+<p class="note" style="position:absolute; left:880px; top:462px; width:620px">gradiente por parameter-shift (2 circuitos por parámetro)</p>
+</div>
+<p class="lead rise" style="--i:1">Pasos 2–4: <span class="hl">procesador cuántico</span>. Pasos 5–6: <span class="warm">computador clásico</span>. Modelo híbrido.</p>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Recorrer el lazo de izquierda a derecha. (1) Un dato x, un punto en el plano escalado a ángulos. (2) Se codifica como rotaciones Ry(x0) y Rz(x1). (3) Se aplican rotaciones con parámetros entrenables θ. Los pasos 2 y 3 se repiten L veces: eso es data re-uploading. (4) Se mide ⟨Z⟩ y se convierte en probabilidad de clase 1 con la regla de Born. (5) Se calcula el costo contra la etiqueta real. (6) Un optimizador clásico actualiza θ y se vuelve a empezar. Lo cuántico solo calcula; el aprendizaje es clásico.</aside>
+</section>
+
+<section id="circuito">
+<div class="head">
+<p class="eyebrow">02 · Modelos · Nuestro modelo</p>
+<h2 class="t">Un clasificador de un solo qubit (L = 2)</h2>
+</div>
+<div class="fig fade" style="--i:0; padding:28px 32px">
+<img src="../results/figures/circuito_reupload_L2.png" alt="Circuito de 1 qubit: bloque Rz Ry Rz entrenable, luego dos repeticiones de Ry(x0) Rz(x1) seguidas de Rz Ry Rz entrenables, separadas por barreras" style="width:1600px; height:166px; object-fit:contain">
+</div>
+<div class="cards">
+<div class="card rise" style="--i:1; gap:10px"><p class="pill">Teal · Ry(x₀) Rz(x₁)</p><h3>Bloque de datos</h3><p class="txt">El punto entra como dos ángulos de rotación. Se repite en cada capa.</p></div>
+<div class="card rise" style="--i:2; gap:10px"><p class="pill n">Azul · Rz Ry Rz(θ)</p><h3>Bloque entrenable</h3><p class="txt">Una rotación general (libro §5.4.1): 3 ángulos por capa.</p></div>
+<div class="card top-orange rise" style="--i:3; gap:10px"><p class="pill o">Parámetros</p><h3 class="mono">3 · (L + 1)</h3><p class="txt">L = 5 → solo 18 números. Sin compuertas de 2 qubits.</p></div>
+</div>
+<div class="footer"><p>Pérez-Salinas et al., Quantum 4, 226 (2020) · circuito real del repositorio</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Este es el circuito real que usamos, dibujado por Qiskit. Primero un bloque entrenable, luego L repeticiones de [bloque de datos + bloque entrenable]. Las barras naranjas separan las capas. Con L = 5 el modelo tiene 18 parámetros. Detalle importante para el hardware: es un circuito de un solo qubit, sin compuertas de 2 qubits, que son la principal fuente de error en los chips actuales. Por eso es ideal para correr en una QPU real. La idea viene del paper de Pérez-Salinas y coautores (2020), que demostró que un solo qubit con re-uploading es un clasificador universal.</aside>
+</section>
+
+<section id="fourier">
+<div class="head">
+<p class="eyebrow">02 · Modelos · Por qué funciona</p>
+<h2 class="t">Repetir el dato agrega frecuencias: el modelo es una serie de Fourier</h2>
+</div>
+<div class="row" style="gap:40px; align-items:center">
+<div class="col" style="width:540px; gap:28px">
+<p class="formula sm rise" style="--i:0">f(x) = Σ c_ω(θ) · e^(iωx)<br>con |ω| ≤ L</p>
+<p class="txt rise" style="--i:1"><span class="hl">L = 1:</span> una sola onda. No alcanza para separar dos lunas.</p>
+<p class="txt rise" style="--i:2"><span class="hl">L = 5:</span> hasta 5 frecuencias. Fronteras curvas y complejas.</p>
+<p class="txt rise" style="--i:3"><span class="warm">Verificado:</span> la frecuencia máxima medida fue exactamente 1, 3 y 5.</p>
+</div>
+<div class="fig grow fade" style="--i:1">
+<img src="../results/figures/acto1_fourier.png" alt="Izquierda: salida del modelo vs dato para L = 1, 3 y 5; derecha: espectro de Fourier, sin frecuencias mayores que L" style="width:1060px; height:392px; object-fit:contain">
+</div>
+</div>
+<div class="footer"><p>Schuld, Sweke y Meyer, Phys. Rev. A 103, 032430 (2021)</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. La pregunta natural: ¿cómo un circuito lineal (unitario) aprende fronteras curvas? Respuesta de Schuld, Sweke y Meyer (2021): cada vez que el dato entra como rotación aporta frecuencias ±1; con L repeticiones la salida es una serie de Fourier de grado L. Las perillas θ eligen los coeficientes. En el gráfico: con L = 1 la curva es una sola onda; con L = 5 aparecen formas mucho más ricas. Lo verificamos numéricamente: el espectro se corta exactamente en L. Hay incluso un test automático en el repositorio que lo comprueba.</aside>
+</section>
+
+<section id="param-shift">
+<div class="head">
+<p class="eyebrow">02 · Modelos · Cómo se entrena</p>
+<h2 class="t">Sin backpropagation: el gradiente se mide con la regla parameter-shift</h2>
+</div>
+<p class="formula rise" style="--i:0; text-align:center">∂C/∂θₖ = ½ · [ C(θₖ + π/2) − C(θₖ − π/2) ]</p>
+<div class="cards">
+<div class="card rise" style="--i:1"><h3>Por qué no backprop</h3><p class="txt">No se puede “mirar dentro” del circuito: medir colapsa el estado y no se puede copiar (no-cloning, §5.1.1).</p></div>
+<div class="card rise" style="--i:2"><h3>Exacto, no aproximado</h3><p class="txt">Para rotaciones de Pauli la fórmula es exacta. Lo comprobamos contra diferencias finitas (error &lt; 10⁻⁶).</p></div>
+<div class="card top-orange rise" style="--i:3; gap:8px"><h3>El costo</h3><p class="big o" style="font-size:96px">5 040</p><p class="txt">circuitos por paso: 2 × 18 parámetros × 140 datos</p></div>
+</div>
+<div class="footer"><p>Mitarai et al. 2018 · Schuld et al., Phys. Rev. A 99, 032331 (2019)</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. En una red neuronal el gradiente sale casi gratis con backpropagation. En un circuito cuántico no: no podemos guardar los estados intermedios porque medir los destruye y el teorema de no-cloning (5.1.1) impide copiarlos. La solución es la regla parameter-shift: corremos el circuito dos veces, con el parámetro desplazado en ±π/2, y la diferencia da el gradiente exacto. El precio: 2 circuitos por parámetro y por dato. Con nuestro modelo de 18 parámetros y 140 datos de entrenamiento son 5 040 circuitos por paso. Por eso la regla de oro del proyecto: se entrena en simulador, nunca en la QPU.</aside>
+</section>
+
+<section id="kernel">
+<div class="head">
+<p class="eyebrow">02 · Modelos · Kernel cuántico</p>
+<h2 class="t">El kernel cuántico solo mide parecidos, y la escala de los datos importa</h2>
+</div>
+<div class="row" style="gap:40px; align-items:center">
+<div class="col" style="width:540px; gap:22px">
+<p class="txt rise" style="--i:0"><span class="num" style="font-size:32px">1 </span> Cada dato se convierte en un estado |φ(x)⟩ de 2 qubits.</p>
+<p class="txt rise" style="--i:1"><span class="num" style="font-size:32px">2 </span> La QPU estima k(x, x′) = |⟨φ(x)|φ(x′)⟩|².</p>
+<p class="txt rise" style="--i:2"><span class="num" style="font-size:32px">3 </span> Una SVM clásica aprende con esa matriz.</p>
+<p class="txt rise" style="--i:3"><span class="warm">Hallazgo:</span> con ángulos grandes los estados quedan casi ortogonales y la SVM memoriza. Escalando ×0.25, accuracy <b>0.73 → 0.93</b>.</p>
+</div>
+<div class="fig grow fade" style="--i:1">
+<img src="../results/figures/kernel_matrices.png" alt="Tres matrices de kernel cuántico con escala 0.25, 0.5 y 1.0: a mayor escala, la matriz se parece más a la identidad" style="width:1060px; height:410px; object-fit:contain">
+</div>
+</div>
+<div class="footer"><p>Havlíček et al., Nature 567 (2019) · Thanasilp et al., Nat. Commun. 15 (2024)</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Segunda familia que probamos. El circuito no clasifica: solo calcula qué tan parecidos son dos datos como el solapamiento de sus estados cuánticos. Esa matriz se la damos a una SVM clásica. Lo interesante que encontramos: si los ángulos son muy grandes, los estados quedan casi ortogonales, la matriz se parece a la identidad (todos los puntos “distintos de todos”) y la SVM memoriza. Escalando los datos por 0.25 la accuracy sube de 0.73 a 0.93. Con más qubits este problema es exponencial: se llama concentración del kernel (Thanasilp et al., 2024).</aside>
+</section>
+
+<section id="comparacion">
+<div class="head">
+<p class="eyebrow">03 · Comparación</p>
+<h2 class="t">Cuántico vs clásico: otra familia de funciones, otro costo</h2>
+</div>
+<table class="tb rise" style="--i:0; font-size:27px">
+<tr><th style="width:20%">Dimensión</th><th style="width:34%">ML clásico</th><th>ML cuántico (VQC / kernel)</th></tr>
+<tr><td>Espacio</td><td>Vectores en ℝᵈ, en memoria</td><td>Estados en dimensión 2ⁿ, solo mientras corre el circuito (§3.1.3)</td></tr>
+<tr><td>No linealidad</td><td>Activaciones (ReLU, sigmoide)</td><td>Codificación trigonométrica + regla de Born; la evolución es lineal (§5.1)</td></tr>
+<tr><td>Salida</td><td>Número exacto</td><td>Estimación con shots, error ~1/√N (§2.3)</td></tr>
+<tr><td>Gradiente</td><td>Backprop: una pasada</td><td>Parameter-shift: 2 circuitos por parámetro (§5.1.1)</td></tr>
+<tr><td>Paisaje</td><td>Mínimos locales, manejables</td><td>Barren plateaus: el gradiente se anula al crecer n</td></tr>
+<tr><td>Ruido</td><td>Redondeo de punto flotante</td><td>Decoherencia y errores de compuerta (§10.4.4)</td></tr>
+<tr><td>Escala hoy</td><td>Miles de millones de parámetros</td><td>Decenas de qubits útiles, decenas de parámetros</td></tr>
+</table>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime retoma. La tabla resume en qué se parecen y en qué no. Puntos a destacar: (1) la no linealidad no viene de activaciones: la evolución cuántica es lineal, y lo no lineal viene de cómo se codifica el dato y de la regla de Born; (2) la salida nunca es exacta, siempre es una estimación con shots; (3) el gradiente es caro (2 circuitos por parámetro) y (4) aparece un problema que el ML clásico no tiene: los barren plateaus, que veremos en dos slides. Mensaje: no es “una red neuronal más rápida”, es otra familia de funciones con otro costo.</aside>
+</section>
+
+<section id="ventajas">
+<div class="head">
+<p class="eyebrow">03 · Comparación</p>
+<h2 class="t">Ventajas y desventajas, con evidencia</h2>
+</div>
+<div class="cards">
+<div class="card top-teal rise" style="--i:0; gap:20px">
+<p class="pill">Ventajas</p>
+<p class="txt"><b>Compacto.</b> 1 qubit y 18 parámetros igualan a una red de 337 en nuestra demo.</p>
+<p class="txt"><b>Espacio enorme.</b> 2ⁿ dimensiones para representar datos (§3.1.3).</p>
+<p class="txt"><b>Datos cuánticos.</b> Ventaja exponencial demostrada al aprender de experimentos (Huang et al., Science 2022).</p>
+<p class="txt"><b>Muestreo nativo.</b> Medir ya es generar muestras (modelos generativos).</p>
+</div>
+<div class="card top-orange rise" style="--i:1; gap:20px">
+<p class="pill o">Desventajas</p>
+<p class="txt"><b>Barren plateaus.</b> El gradiente se divide por ~4 con cada qubit extra.</p>
+<p class="txt"><b>Ruido NISQ.</b> Sin corrección de errores, la profundidad útil es baja (§10.4, §11).</p>
+<p class="txt"><b>Costo de muestreo y de carga.</b> Miles de shots por valor; cada dato es un circuito distinto.</p>
+<p class="txt"><b>Sin ventaja en datos clásicos</b> típicos frente a modelos clásicos bien ajustados (Bowles et al., 2024).</p>
+</div>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Ventajas reales: los modelos son muy compactos (lo vemos en la demo: 18 parámetros contra 337 de la red neuronal); el espacio de representación crece como 2^n; y con datos que ya son cuánticos hay una ventaja demostrada en Science 2022. Desventajas: barren plateaus (siguiente slide), el ruido del hardware actual sin corrección de errores, el costo de medir muchas veces y de cargar los datos, y el resultado más importante de la literatura reciente: en datos clásicos típicos, los modelos cuánticos no superan a los clásicos bien ajustados (Bowles, Ahmed y Schuld, 2024).</aside>
+</section>
+
+<section id="mitos">
+<div class="head">
+<p class="eyebrow">03 · Comparación</p>
+<h2 class="t">Cinco mitos frecuentes, y lo que dice el libro</h2>
+</div>
+<table class="tb rise" style="--i:0; font-size:28px">
+<tr><th style="width:38%">Mito</th><th>Realidad</th></tr>
+<tr><td>“Prueba todas las respuestas a la vez”</td><td>Al medir se obtiene <b>un</b> resultado; la ventaja exige interferencia diseñada (§7.1.2, §7.6)</td></tr>
+<tr><td>“El QML ya le gana al ML clásico”</td><td>No hay evidencia en datos clásicos típicos (Bowles et al., 2024)</td></tr>
+<tr><td>“Más qubits, mejor modelo”</td><td>Más qubits suele traer más barren plateaus y más ruido</td></tr>
+<tr><td>“El poder viene del entrelazamiento”</td><td>No basta como explicación: hay estados muy entrelazados simulables clásicamente (§13.9)</td></tr>
+<tr><td>“Ventaja cuántica = exponencial”</td><td>Muchos problemas admiten solo aceleraciones polinomiales (§13.2, §9.3)</td></tr>
+</table>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Cinco frases que se escuchan seguido y su corrección. La más importante: “prueba todas las respuestas a la vez”. El libro (7.1.2 y 7.6) explica que la superposición existe, pero al medir obtenemos un solo resultado; la ventaja aparece solo cuando un algoritmo hace interferir las amplitudes a propósito. Y el libro mismo (13.2 y 13.9) advierte que muchas aceleraciones son solo polinomiales y que no está claro de dónde viene el poder cuántico.</aside>
+</section>
+
+<section id="barren" style="gap:36px">
+<div class="head">
+<p class="eyebrow">03 · Comparación · El gran límite</p>
+<h2 class="t">Barren plateaus: el gradiente desaparece al crecer el circuito</h2>
+</div>
+<div class="row" style="gap:48px; align-items:center">
+<div class="fig fade" style="--i:0; width:790px; flex:none">
+<img src="../results/figures/barren_plateau.png" alt="Varianza del gradiente versus número de qubits en escala logarítmica: cae rápido con costo global y lento con costo local" style="width:746px; height:500px; object-fit:contain">
+</div>
+<div class="col grow" style="gap:28px">
+<div class="col rise" style="--i:1; gap:4px"><p class="big o">÷ 4</p><p class="txt">varianza del gradiente por cada qubit extra (costo global, circuito profundo)</p></div>
+<div class="col rise" style="--i:2; gap:4px"><p class="big" style="font-size:96px">÷ 1.6</p><p class="txt">con costo local y poca profundidad: el arreglo práctico (Cerezo 2021)</p></div>
+<p class="txt rise" style="--i:3"><span class="warm">Con 50 qubits</span> harían falta del orden de 10³⁰ shots para distinguir el gradiente del ruido.</p>
+</div>
+</div>
+<div class="footer"><p>McClean et al., Nat. Commun. 9 (2018) · simulación propia, n = 2…8, 200 muestras</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Esta es la desventaja más importante de los modelos variacionales, y la medimos nosotros mismos. Tomamos circuitos al azar de 2 a 8 qubits y medimos cuánto varía el gradiente. Con costo global y circuito profundo, la varianza se divide por ~4 con cada qubit: el paisaje de costo se vuelve plano, un “plateau” estéril. Extrapolando, con 50 qubits haría falta un número astronómico de mediciones para ver hacia dónde bajar. El arreglo que propone la literatura (Cerezo et al., 2021): costos locales y circuitos poco profundos, que en nuestro experimento caen solo ÷1.6 por qubit. Por eso los modelos útiles hoy son pequeños.</aside>
+</section>
+
+<section id="aplicaciones">
+<div class="head">
+<p class="eyebrow">04 · Aplicaciones reales (verificadas)</p>
+<h2 class="t">Lo más sólido aparece con datos que ya son cuánticos</h2>
+</div>
+<div class="col" style="gap:12px">
+<div class="card rise" style="--i:0; flex-direction:row; align-items:center; gap:32px; padding:14px 32px"><p class="num" style="width:300px; font-size:32px">Física · Google</p><p class="txt grow">Aprender de experimentos cuánticos con exponencialmente menos mediciones; hasta 40 qubits (<i>Science</i> 2022)</p><p class="pill">Ventaja demostrada</p></div>
+<div class="card rise" style="--i:1; flex-direction:row; align-items:center; gap:32px; padding:14px 32px"><p class="num" style="width:300px; font-size:32px">Materiales · ETH</p><p class="txt grow">Una red convolucional cuántica reconoce una fase topológica en 7 qubits (<i>Nat. Commun.</i> 2022)</p><p class="pill">Prototipo</p></div>
+<div class="card rise" style="--i:2; flex-direction:row; align-items:center; gap:32px; padding:14px 32px"><p class="num" style="width:300px; font-size:32px">Física · CERN</p><p class="txt grow">Kernel cuántico para eventos de Higgs en 15 qubits IBM, similar a lo clásico (<i>PRR</i> 2021)</p><p class="pill n">≈ clásico</p></div>
+<div class="card rise" style="--i:3; flex-direction:row; align-items:center; gap:32px; padding:14px 32px"><p class="num" style="width:300px; font-size:32px; color:#B8600F">Fármacos</p><p class="txt grow">QCBM + LSTM proponen inhibidores de KRAS: 2 de 15 activos en laboratorio (<i>Nat. Biotech.</i> 2025)</p><p class="pill o">Debatido</p></div>
+<div class="card rise" style="--i:4; flex-direction:row; align-items:center; gap:32px; padding:14px 32px"><p class="num" style="width:300px; font-size:32px; color:#B8600F">Finanzas</p><p class="txt grow">HSBC + IBM: “hasta 34 %” mejor predicción de ejecución de bonos (comunicado 2025)</p><p class="pill o">Piloto</p></div>
+</div>
+<div class="footer"><p>Fuentes completas en docs/06_aplicaciones.md · libro §13.8</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Cinco casos reales, todos verificados con fuente primaria. Los dos primeros usan datos cuánticos (QQ) y son los más sólidos: Google demostró en Science 2022 una ventaja exponencial al aprender de experimentos cuánticos. Los tres siguientes usan datos clásicos: el CERN obtuvo un rendimiento similar al clásico; el caso farmacéutico logró 2 moléculas activas de 15, pero el aporte cuántico se debate; y el de HSBC es un piloto industrial con un “hasta 34 %” que es el mejor caso, sin paper revisado por pares. Ninguno está en producción. Esto coincide con el libro (13.8): la aplicación más natural de un computador cuántico es estudiar sistemas cuánticos. Paso a Cristóbal para la demo.</aside>
+</section>
+
+<section id="demo" class="dark" style="gap:36px" data-transition="fade">
+<div class="head">
+<p class="eyebrow">05 · Demostración en vivo</p>
+<h2 class="statement" style="font-size:80px">De la esfera de Bloch a un procesador IBM</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:24px">
+<div class="card rise" style="--i:0; gap:12px"><p class="num">Acto 1</p><h3>Intuición</h3><p class="txt">Quirk: ver el qubit moverse con el dato</p><p class="note mono">0 s de QPU</p></div>
+<div class="card rise" style="--i:1; gap:12px"><p class="num">Acto 2</p><h3>Clásico vs cuántico</h3><p class="txt">Qiskit: entrenar y comparar fronteras</p><p class="note mono">0 s de QPU</p></div>
+<div class="card rise" style="--i:2; gap:12px"><p class="num">Acto 3</p><h3>El ruido</h3><p class="txt">Copia del ruido de un chip IBM Heron</p><p class="note mono">0 s de QPU</p></div>
+<div class="card rise" style="--i:3; gap:12px; border-top:6px solid #F2A541"><p class="num" style="color:#F2A541">Acto 4</p><h3>Hardware</h3><p class="txt">Envío de un job a IBM Quantum</p><p class="note mono">≈ 1–2 min de QPU</p></div>
+</div>
+<p class="lead rise" style="--i:4">Regla de oro: <span style="color:#F2A541; font-weight:600">nunca se entrena en la QPU.</span> Se entrena en simulador; al hardware solo van los parámetros congelados θ*.</p>
+<div class="footer"><p>notebooks/99_demo_en_vivo.ipynb · scripts/reproducir.py</p><p>Presentan: Cristóbal y Karime</p><div class="pg"></div></div>
+<aside>Cristóbal anuncia la demo. Cuatro actos, de lo más intuitivo a lo más real. Explicar la regla de oro: entrenar en hardware sería carísimo (5 040 circuitos por paso), así que entrenamos en el simulador y solo enviamos al procesador real el modelo ya entrenado. Todo lo que depende de la nube tiene un resultado pregrabado como respaldo. Abrir ahora el notebook 99 y la pestaña de Quirk. Reparto sugerido: Karime conduce los Actos 1 y 3 (intuición y ruido); Cristóbal los Actos 2 y 4 (código y hardware).</aside>
+</section>
+
+<section id="acto1">
+<div class="head">
+<div class="row" style="align-items:center; gap:24px"><p class="eyebrow">Acto 1 · Intuición</p><p class="pill o">● EN VIVO</p></div>
+<h2 class="t">Ver cómo el dato mueve al qubit</h2>
+</div>
+<div class="row" style="gap:48px; align-items:stretch">
+<div class="col" style="width:620px; gap:24px">
+<p class="txt rise" style="--i:0"><span class="num" style="font-size:32px">1 </span> Abrir Quirk con L = 1: la compuerta <span class="mono">Y^t</span> hace de dato x que avanza solo.</p>
+<p class="txt rise" style="--i:1"><span class="num" style="font-size:32px">2 </span> Mirar la esfera de Bloch y la probabilidad de medir 1: sube y baja <b>una</b> vez.</p>
+<p class="txt rise" style="--i:2"><span class="num" style="font-size:32px">3 </span> Cambiar a L = 3: el mismo dato entra tres veces y la curva oscila más.</p>
+<p class="formula sm rise" style="--i:3">Cada re-upload = una frecuencia más</p>
+</div>
+<div class="grow fade" style="--i:1; border:3px dashed #B9B4A8; border-radius:24px; background:#FDFCF9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:48px">
+<x-icon name="Play" style="width:96px; height:96px; color:#0E7C8A"></x-icon>
+<p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:44px; font-weight:600; text-align:center">Espacio para la demo en vivo</p>
+<p class="txt" style="text-align:center">Pantalla: Quirk (enlaces L = 1 y L = 3 en slides/README.md)</p>
+<p class="note" style="text-align:center">Alternativa oficial: IBM Quantum Composer · Respaldo: figura de la slide “serie de Fourier”</p>
+</div>
+</div>
+<div class="footer"><p>algassert.com/quirk · sin cuenta, funciona en el navegador</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Cambiar de pantalla a Quirk (pestaña ya abierta con el enlace L = 1). Mostrar la esfera de Bloch: el punto da vueltas a medida que avanza el “dato”. La barra de probabilidad sube y baja una vez por ciclo: una frecuencia. Abrir el enlace L = 3: el mismo dato entra tres veces con rotaciones fijas entre medio, y la probabilidad oscila más rápido y con formas más complejas. Frase: “Cada vez que el dato vuelve a entrar, el modelo gana una frecuencia; eso es data re-uploading”. Si no hay internet: volver a la slide de la serie de Fourier. Tiempo: 2 minutos.</aside>
+</section>
+
+<section id="acto2">
+<div class="head">
+<div class="row" style="align-items:center; gap:24px"><p class="eyebrow">Acto 2 · Clásico vs cuántico</p><p class="pill o">● EN VIVO · notebook 99</p></div>
+<h2 class="t">Mismos datos, siete modelos, una frontera cada uno</h2>
+</div>
+<div class="row" style="gap:32px; align-items:center">
+<div class="fig fade" style="--i:0; flex:none">
+<img src="../results/figures/acto2_fronteras_moons.png" alt="Fronteras de decisión en two moons para regresión logística, SVM, MLP, VQC con L = 1, 3, 5 y QSVC" style="width:1084px; height:560px; object-fit:contain">
+</div>
+<div class="col grow" style="gap:14px">
+<p class="eyebrow" style="color:#46536A">Accuracy en test</p>
+<div class="row rise" style="--i:1; justify-content:space-between"><p class="txt">Reg. logística</p><p class="txt mono">0.93</p></div>
+<div class="row rise" style="--i:2; justify-content:space-between"><p class="txt">SVM (RBF)</p><p class="txt mono">0.98</p></div>
+<div class="row rise" style="--i:3; justify-content:space-between"><p class="txt">MLP · 337 param.</p><p class="txt mono">1.00</p></div>
+<div class="row rise" style="--i:4; justify-content:space-between"><p class="txt hl">VQC L = 1</p><p class="txt mono hl">0.78</p></div>
+<div class="row rise" style="--i:5; justify-content:space-between"><p class="txt hl">VQC L = 3</p><p class="txt mono hl">0.95</p></div>
+<div class="row rise" style="--i:6; justify-content:space-between"><p class="txt hl">VQC L = 5 · 18 p.</p><p class="txt mono hl">1.00</p></div>
+<div class="row rise" style="--i:7; justify-content:space-between"><p class="txt hl">QSVC</p><p class="txt mono hl">0.93</p></div>
+</div>
+</div>
+<div class="footer"><p>two moons · 140 train / 60 test · semillas fijas</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. En el notebook 99 ejecutar la celda del Acto 2 (o mostrar esta figura). Leer las fronteras: la regresión logística solo traza una recta; SVM y MLP siguen las lunas. El VQC con L = 1 dibuja una sola onda y falla (0.78); con L = 3 mejora (0.95) y con L = 5 llega a 1.00 con solo 18 parámetros, igual que la red de 337. Mensaje honesto: la SVM clásica hace lo mismo, más rápido y sin ruido. No hay ventaja cuántica aquí, y eso es lo que dice la literatura. Tiempo: 3 minutos.</aside>
+</section>
+
+<section id="acto3">
+<div class="head">
+<div class="row" style="align-items:center; gap:24px"><p class="eyebrow">Acto 3 · El ruido</p><p class="pill o">● EN VIVO · FakeFez</p></div>
+<h2 class="t">Shots y decoherencia: lo que cambia en un chip real</h2>
+</div>
+<div class="row" style="gap:32px; align-items:center">
+<div class="fig fade" style="--i:0; flex:none"><img src="../results/figures/shots_accuracy.png" alt="Accuracy versus shots por punto: 0.92 con 1 shot, 1.00 desde 256 shots" style="width:720px; height:455px; object-fit:contain"></div>
+<div class="fig fade" style="--i:1; flex:none"><img src="../results/figures/acto3_ruido.png" alt="Valor esperado con ruido versus ideal: los puntos caen casi sobre la diagonal" style="width:460px; height:446px; object-fit:contain"></div>
+<div class="col grow" style="gap:24px">
+<div class="col rise" style="--i:2; gap:4px"><p class="big" style="font-size:96px">0.92</p><p class="txt">accuracy con 1 shot por punto</p></div>
+<div class="col rise" style="--i:3; gap:4px"><p class="big o" style="font-size:96px">0.017</p><p class="txt">error medio en ⟨Z⟩ con el ruido de un IBM Heron</p></div>
+</div>
+</div>
+<div class="footer"><p>FakeFez: copia local del modelo de ruido de un procesador IBM Heron · libro §10.4.4</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Dos fuentes de error. Izquierda, el muestreo: con 1 shot por punto la accuracy baja a 0.92; desde 256 shots se recupera el 100 %. Es el 1/√N del principio 3. Derecha, la decoherencia (10.4.4): evaluamos el mismo modelo con FakeFez, que copia el ruido real de un chip IBM Heron. Los puntos caen casi sobre la diagonal: error medio 0.017 y la accuracy sigue en 1.00. ¿Por qué tan robusto? Porque el circuito es de 1 qubit, sin compuertas de 2 qubits, que son la principal fuente de error. En vivo: ejecutar la celda del Acto 3 del notebook 99 (unos 10 segundos). Tiempo: 2 minutos.</aside>
+</section>
+
+<section id="acto4">
+<div class="head">
+<div class="row" style="align-items:center; gap:24px"><p class="eyebrow">Acto 4 · Hardware IBM</p><p class="pill o">● EN VIVO · SamplerV2</p></div>
+<h2 class="t">El modelo congelado, evaluado en un backend IBM</h2>
+</div>
+<div class="row" style="gap:32px; align-items:stretch">
+<div class="col" style="width:1040px; gap:16px">
+<div class="fig fade" style="--i:0"><img src="../results/figures/acto4_grilla_10x10_fake.png" alt="Mapa de decisión en el simulador ideal y medido en el backend IBM: casi idénticos" style="width:949px; height:460px; object-fit:contain"></div>
+<p class="txt rise" style="--i:1"><b>Pregrabado:</b> 100 circuitos de 1 qubit, 1024 shots. Coincide con el ideal en el <span class="hl">99 %</span> de la grilla.</p>
+</div>
+<div class="grow fade" style="--i:2; border:3px dashed #E07A1F; border-radius:24px; background:#FDFCF9; display:flex; flex-direction:column; justify-content:center; gap:20px; padding:40px">
+<x-icon name="Lightning" style="width:72px; height:72px; color:#B8600F"></x-icon>
+<h3>Job en vivo</h3>
+<p class="txt">16 puntos de test → transpilar → enviar a IBM Quantum → cola → resultado.</p>
+<p class="txt mono" style="font-size:24px">backend · job id · accuracy</p>
+<p class="note">Sin cuenta o con cola larga: cae solo a FakeFez y se muestra el pregrabado.</p>
+</div>
+</div>
+<div class="footer"><p>Real: uv run python scripts/reproducir.py --qpu (≈ 1–2 min de QPU)</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Izquierda, el resultado pregrabado: el mapa de decisión del modelo ya entrenado, medido punto por punto (100 circuitos, 1024 shots cada uno). Coincide con el simulador en el 99 % de la grilla. [Si ya se corrió en QPU real: reemplazar la imagen por results/figures/acto4_grilla_10x10_qpu.png y decir el nombre del procesador.] Derecha, en vivo: ejecutar la celda “Job en vivo” del notebook 99. Mostrar el backend elegido, el id del job y la predicción vs la etiqueta real de 16 puntos. Si la cola de IBM tarda, seguir con la siguiente slide y volver al final. Tiempo: 3 minutos.</aside>
+</section>
+
+<section id="numeros" class="dark" style="gap:36px">
+<div class="head">
+<p class="eyebrow">Resultados del proyecto</p>
+<h2 class="t">Cuatro números para recordar</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:28px">
+<div class="card rise" style="--i:0; gap:8px"><p class="big" style="font-size:112px">18 vs 337</p><p class="lead">parámetros: el VQC de 1 qubit iguala (1.00) a la red neuronal</p></div>
+<div class="card rise" style="--i:1; gap:8px"><p class="big" style="font-size:112px">L = |ω|ₘₐₓ</p><p class="lead">la frecuencia máxima del modelo es exactamente el número de capas</p></div>
+<div class="card rise" style="--i:2; gap:8px"><p class="big o" style="font-size:112px">99 %</p><p class="lead">del mapa de decisión coincide entre el simulador y el backend con ruido IBM</p></div>
+<div class="card rise" style="--i:3; gap:8px"><p class="big o" style="font-size:112px">÷ 4</p><p class="lead">cae la varianza del gradiente por cada qubit (barren plateau)</p></div>
+</div>
+<div class="footer"><p>Todo reproducible: results/metrics.json</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal cierra la demo con cuatro números. 18 contra 337: el modelo cuántico es muy compacto. L igual a la frecuencia máxima: la teoría de Fourier se cumple exacto. 99 %: el modelo sobrevive al ruido de hardware real. ÷4: el límite que impide escalar estos modelos. Todo está en results/metrics.json y se regenera con un comando. Paso a Karime para las conclusiones.</aside>
+</section>
+
+<section id="conclusiones">
+<div class="head">
+<p class="eyebrow">06 · Cierre</p>
+<h2 class="t">Conclusiones</h2>
+</div>
+<div class="col" style="gap:36px">
+<div class="row rise" style="--i:0; gap:32px; align-items:baseline"><p class="num" style="font-size:56px; width:72px">1</p><p class="lead grow" style="color:#0F1A2E; font-size:38px">Un modelo QML es un <b>circuito con perillas</b>: codificar, rotar, medir y ajustar con un optimizador clásico.</p></div>
+<div class="row rise" style="--i:1; gap:32px; align-items:baseline"><p class="num" style="font-size:56px; width:72px">2</p><p class="lead grow" style="color:#0F1A2E; font-size:38px">Se entiende con <b>cuatro ideas del libro</b>: Bloch, espacio 2ⁿ, medición y rotaciones unitarias.</p></div>
+<div class="row rise" style="--i:2; gap:32px; align-items:baseline"><p class="num" style="font-size:56px; width:72px">3</p><p class="lead grow" style="color:#0F1A2E; font-size:38px"><b>Funciona</b> a pequeña escala, incluso con el ruido realista de un procesador IBM.</p></div>
+<div class="row rise" style="--i:3; gap:32px; align-items:baseline"><p class="num" style="font-size:56px; width:72px; color:#B8600F">4</p><p class="lead grow" style="color:#0F1A2E; font-size:38px"><b>No supera</b> hoy al ML clásico en datos clásicos: ruido, shots, carga de datos y barren plateaus.</p></div>
+<div class="row rise" style="--i:4; gap:32px; align-items:baseline"><p class="num" style="font-size:56px; width:72px; color:#B8600F">5</p><p class="lead grow" style="color:#0F1A2E; font-size:38px">Su terreno natural son los <b>datos cuánticos</b>: química, materiales y sensores (§13.8).</p></div>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Cinco conclusiones, una por parte de la charla. Las dos primeras son de comprensión: qué es un modelo QML y en qué principios se apoya. La tercera es lo que demostramos: funciona con el ruido realista de un chip IBM (FakeFez) y el mismo código corre en la QPU real. La cuarta es la postura honesta: hoy no supera al ML clásico en datos clásicos. La quinta mira hacia adelante: donde los datos ya son cuánticos, las ventajas sí están demostradas.</aside>
+</section>
+
+<section id="cita" class="accent" style="justify-content:center; gap:48px" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Para llevarse</p>
+<h2 class="statement rise" style="--i:1; width:1560px">“El QML de hoy es como las redes neuronales de los 80: la idea funciona, el hardware aún no da la talla, y la pregunta abierta es en qué problemas vale la pena.”</h2>
+<p class="lead rise" style="--i:2">Nuestra respuesta: en los problemas donde los datos ya son cuánticos.</p>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Karime</p><div class="pg"></div></div>
+<aside>Karime. Frase de cierre (es nuestra, no una cita textual de otro autor). Dejarla unos segundos. Rematar con la respuesta del proyecto a la pregunta guía del inicio: el QML vale la pena donde los datos ya son cuánticos.</aside>
+</section>
+
+<section id="gracias" class="dark" style="justify-content:center; gap:44px">
+<svg style="position:absolute; left:1240px; top:180px" width="640" height="640" viewBox="0 0 640 640">
+<circle cx="320" cy="320" r="240" fill="none" stroke="#7FD1DC" stroke-opacity="0.3" stroke-width="3"/>
+<ellipse cx="320" cy="320" rx="240" ry="70" fill="none" stroke="#7FD1DC" stroke-opacity="0.3" stroke-width="3"/>
+<ellipse cx="320" cy="320" rx="240" ry="70" fill="none" stroke="#F2A541" stroke-opacity="0.5" stroke-width="2" transform="rotate(35 320 320)"/>
+<line x1="320" y1="320" x2="190" y2="150" stroke="#F2A541" stroke-width="7" stroke-linecap="round"/>
+<circle cx="190" cy="150" r="14" fill="#F2A541"/>
+</svg>
+<p class="eyebrow rise" style="--i:0">Gracias</p>
+<h1 class="display rise" style="--i:1; width:1100px; font-size:140px">¿Preguntas?</h1>
+<div class="col rise" style="--i:2; gap:16px; width:1080px">
+<p class="lead">Todo el proyecto es reproducible con un comando:</p>
+<p class="formula sm">uv sync &amp;&amp; uv run python scripts/reproducir.py</p>
+<p class="note">Código, notebooks, figuras, informe y esta presentación en el repositorio del proyecto.</p>
+</div>
+<div class="row rise" style="--i:3; gap:56px">
+<p style="font-size:32px; font-weight:600; color:#F5F3EE">Cristóbal Moraga</p>
+<p style="font-size:32px; font-weight:600; color:#F5F3EE">Karime Jarufe</p>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presentan: ambos</p><div class="pg"></div></div>
+<aside>Ambos. Agradecer y abrir preguntas. Preguntas probables y respuesta corta (más en docs/09_preguntas_frecuentes.md): ¿Hay ventaja cuántica en su demo? No, y no la buscamos; igualamos a modelos clásicos con muchos menos parámetros. ¿Por qué 1 qubit? Porque no tiene compuertas de 2 qubits (las más ruidosas) y la teoría de re-uploading dice que basta para aproximar funciones. ¿Por qué no entrenar en la QPU? Por costo: 5 040 circuitos por paso. ¿Qué es un barren plateau? Un paisaje de costo plano donde el gradiente es exponencialmente pequeño.</aside>
+</section>
+
+<section id="referencias">
+<div class="head">
+<p class="eyebrow">Anexo</p>
+<h2 class="t">Referencias principales</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<div class="col grow" style="gap:12px">
+<p class="pill">Base teórica</p>
+<p class="note">Rieffel &amp; Polak. Quantum Computing: A Gentle Introduction. MIT Press, 2011 (caps. 2–5, 7, 10, 13).</p>
+<p class="pill" style="margin-top:12px">Modelos</p>
+<p class="note">Pérez-Salinas et al. Data re-uploading for a universal quantum classifier. Quantum 4, 226 (2020).</p>
+<p class="note">Schuld, Sweke, Meyer. Effect of data encoding on the expressive power of VQML models. PRA 103 (2021).</p>
+<p class="note">Havlíček et al. Supervised learning with quantum-enhanced feature spaces. Nature 567 (2019).</p>
+<p class="note">Cerezo et al. Variational quantum algorithms. Nat. Rev. Phys. 3 (2021).</p>
+</div>
+<div class="col grow" style="gap:12px">
+<p class="pill o">Límites</p>
+<p class="note">McClean et al. Barren plateaus in QNN training landscapes. Nat. Commun. 9 (2018).</p>
+<p class="note">Cerezo et al. Cost function dependent barren plateaus. Nat. Commun. 12 (2021).</p>
+<p class="note">Thanasilp et al. Exponential concentration in quantum kernel methods. Nat. Commun. 15 (2024).</p>
+<p class="note">Bowles, Ahmed, Schuld. Better than classical? arXiv:2403.07059 (2024).</p>
+<p class="pill n" style="margin-top:12px">Aplicaciones</p>
+<p class="note">Huang et al., Science 376 (2022) · Herrmann et al., Nat. Commun. 13 (2022) · Wu et al., PRR 3 (2021) · Ghazi Vakili et al., Nat. Biotech. (2025) · HSBC/IBM (2025)</p>
+</div>
+</div>
+<div class="footer"><p>Lista completa: docs/referencias.md</p><p>Anexo</p><div class="pg"></div></div>
+<aside>Slide de respaldo para preguntas. La lista completa, con DOIs, está en docs/referencias.md del repositorio.</aside>
+</section>
+<div id='notes'></div><div id='hud'></div><script>
+const S=[...document.querySelectorAll('body > section')];let i=0;
+const notes=document.getElementById('notes'),hud=document.getElementById('hud');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);S.forEach(s=>s.style.transform=`translate(-50%,-50%) scale(${k})`)}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
+ const a=S[i].querySelector('aside');notes.textContent=a?a.textContent:'(sin notas)';hud.textContent=`${i+1} / ${S.length} · ← → · N notas · F pantalla completa`;
+ history.replaceState(null,'','#'+(i+1))}
+document.body.classList.add('present');fit();addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);
+ if(e.key==='n'||e.key==='N')notes.classList.toggle('on');if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen?.();
+ if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1)});
+addEventListener('click',e=>{if(e.target.closest('#notes'))return;show(i+(e.clientX>innerWidth/2?1:-1))});
+show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>

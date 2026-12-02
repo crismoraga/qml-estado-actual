@@ -1,0 +1,15 @@
+<section id="demo" class="dark" style="gap:36px" data-transition="fade">
+<div class="head">
+<p class="eyebrow">05 · Demostración en vivo</p>
+<h2 class="statement" style="font-size:80px">De la esfera de Bloch a un procesador IBM</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:24px">
+<div class="card rise" style="--i:0; gap:12px"><p class="num">Acto 1</p><h3>Intuición</h3><p class="txt">Quirk: ver el qubit moverse con el dato</p><p class="note mono">0 s de QPU</p></div>
+<div class="card rise" style="--i:1; gap:12px"><p class="num">Acto 2</p><h3>Clásico vs cuántico</h3><p class="txt">Qiskit: entrenar y comparar fronteras</p><p class="note mono">0 s de QPU</p></div>
+<div class="card rise" style="--i:2; gap:12px"><p class="num">Acto 3</p><h3>El ruido</h3><p class="txt">Copia del ruido de un chip IBM Heron</p><p class="note mono">0 s de QPU</p></div>
+<div class="card rise" style="--i:3; gap:12px; border-top:6px solid #F2A541"><p class="num" style="color:#F2A541">Acto 4</p><h3>Hardware</h3><p class="txt">Envío de un job a IBM Quantum</p><p class="note mono">≈ 1–2 min de QPU</p></div>
+</div>
+<p class="lead rise" style="--i:4">Regla de oro: <span style="color:#F2A541; font-weight:600">nunca se entrena en la QPU.</span> Se entrena en simulador; al hardware solo van los parámetros congelados θ*.</p>
+<div class="footer"><p>notebooks/99_demo_en_vivo.ipynb · scripts/reproducir.py</p><p>Presentan: Cristóbal y Karime</p><div class="pg"></div></div>
+<aside>Cristóbal anuncia la demo. Cuatro actos, de lo más intuitivo a lo más real. Explicar la regla de oro: entrenar en hardware sería carísimo (5 040 circuitos por paso), así que entrenamos en el simulador y solo enviamos al procesador real el modelo ya entrenado. Todo lo que depende de la nube tiene un resultado pregrabado como respaldo. Abrir ahora el notebook 99 y la pestaña de Quirk. Reparto sugerido: Karime conduce los Actos 1 y 3 (intuición y ruido); Cristóbal los Actos 2 y 4 (código y hardware).</aside>
+</section>

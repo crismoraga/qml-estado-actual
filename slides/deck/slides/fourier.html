@@ -1,0 +1,19 @@
+<section id="fourier">
+<div class="head">
+<p class="eyebrow">02 · Modelos · Por qué funciona</p>
+<h2 class="t">Repetir el dato agrega frecuencias: el modelo es una serie de Fourier</h2>
+</div>
+<div class="row" style="gap:40px; align-items:center">
+<div class="col" style="width:540px; gap:28px">
+<p class="formula sm rise" style="--i:0">f(x) = Σ c_ω(θ) · e^(iωx)<br>con |ω| ≤ L</p>
+<p class="txt rise" style="--i:1"><span class="hl">L = 1:</span> una sola onda. No alcanza para separar dos lunas.</p>
+<p class="txt rise" style="--i:2"><span class="hl">L = 5:</span> hasta 5 frecuencias. Fronteras curvas y complejas.</p>
+<p class="txt rise" style="--i:3"><span class="warm">Verificado:</span> la frecuencia máxima medida fue exactamente 1, 3 y 5.</p>
+</div>
+<div class="fig grow fade" style="--i:1">
+<img src="/_blob/558cb97ce6d6c471bdce477929f2e546" alt="Izquierda: salida del modelo vs dato para L = 1, 3 y 5; derecha: espectro de Fourier, sin frecuencias mayores que L" style="width:1060px; height:392px; object-fit:contain">
+</div>
+</div>
+<div class="footer"><p>Schuld, Sweke y Meyer, Phys. Rev. A 103, 032430 (2021)</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. La pregunta natural: ¿cómo un circuito lineal (unitario) aprende fronteras curvas? Respuesta de Schuld, Sweke y Meyer (2021): cada vez que el dato entra como rotación aporta frecuencias ±1; con L repeticiones la salida es una serie de Fourier de grado L. Las perillas θ eligen los coeficientes. En el gráfico: con L = 1 la curva es una sola onda; con L = 5 aparecen formas mucho más ricas. Lo verificamos numéricamente: el espectro se corta exactamente en L. Hay incluso un test automático en el repositorio que lo comprueba.</aside>
+</section>

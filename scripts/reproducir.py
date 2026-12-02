@@ -32,6 +32,7 @@ def main():
     args = ap.parse_args()
 
     m = {}
+    step("Figura del circuito", ex.circuit_figure)
     m["acto1_fourier"] = step("Acto 1: serie de Fourier", ex.fourier_intuition)
     m["acto2_moons"] = step("Acto 2: clásico vs cuántico (moons)", ex.classical_vs_quantum, "moons")
     m["acto2_circles"] = step("Acto 2: clásico vs cuántico (circles)", ex.classical_vs_quantum, "circles")

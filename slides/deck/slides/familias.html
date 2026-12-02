@@ -1,0 +1,30 @@
+<section id="familias">
+<div class="head">
+<p class="eyebrow">02 · Modelos</p>
+<h2 class="t">Cuatro familias de modelos cuánticos</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:28px">
+<div class="card top-teal rise" style="--i:0; gap:12px">
+<div class="row" style="justify-content:space-between; align-items:center"><h3>Circuitos variacionales</h3><p class="pill">Demo ✓</p></div>
+<p class="txt">VQC / QNN. El circuito calcula ŷ(x; θ) y un optimizador clásico ajusta θ. Con <i>data re-uploading</i>, 1 qubit ya aproxima funciones.</p>
+<p class="note">Madurez: prototipos en hardware · Pérez-Salinas 2020</p>
+</div>
+<div class="card top-teal rise" style="--i:1; gap:12px">
+<div class="row" style="justify-content:space-between; align-items:center"><h3>Kernels cuánticos</h3><p class="pill">Demo ✓</p></div>
+<p class="txt">QSVC. El circuito solo mide similitud k(x, x′) = |⟨φ(x)|φ(x′)⟩|²; quien aprende es una SVM clásica.</p>
+<p class="note">Madurez: prototipos en hardware · Havlíček 2019</p>
+</div>
+<div class="card rise" style="--i:2; gap:12px">
+<div class="row" style="justify-content:space-between; align-items:center"><h3>Generativos (QCBM)</h3><p class="pill n">Mención</p></div>
+<p class="txt">El circuito genera muestras: su distribución es la regla de Born, P(z) = |⟨z|U(θ)|0⟩|².</p>
+<p class="note">Madurez: investigación y pilotos · Benedetti 2019</p>
+</div>
+<div class="card rise" style="--i:3; gap:12px">
+<div class="row" style="justify-content:space-between; align-items:center"><h3>Speedup teórico</h3><p class="pill o">Futuro</p></div>
+<p class="txt">HHL, Grover aplicado a ML. Aceleraciones probadas, pero requieren hardware tolerante a fallos y qRAM.</p>
+<p class="note">Madurez: teoría · algunos “descuantizados” (Tang 2019)</p>
+</div>
+</div>
+<div class="footer"><p>QML hoy · Moraga &amp; Jarufe</p><p>Presenta: Cristóbal</p><div class="pg"></div></div>
+<aside>Cristóbal. Cuatro familias. (1) Variacionales: el análogo cuántico de una red neuronal; es el que vamos a mostrar en la demo. (2) Kernels: el circuito solo calcula similitudes entre datos y la SVM clásica hace el resto; también lo mostramos. (3) Generativos: la medición es un muestreo, así que el circuito “genera” datos; lo mencionamos porque se usó en el caso farmacéutico de aplicaciones. (4) Algoritmos con speedup teórico como HHL: necesitan computadores tolerantes a fallos, que aún no existen, y algunos fueron igualados por algoritmos clásicos (Ewin Tang, 2019).</aside>
+</section>
